@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ehramica · Escalation mentor and executive virtual assistant</title>
 <meta name="description" content="Ehramica: escalation mentor at Afni with 5 years in telco and healthcare support, trained as an executive virtual assistant for remote teams.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ehramica · Social media, support and executive VA">
+<meta property="og:description" content="Five years in customer support, a marketing degree, and work samples you can open.">
 <meta name="theme-color" content="#FCE6E9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FCE6E9'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23BFD9AE'/%3E%3Ccircle cx='26' cy='29' r='2.4' fill='%232B1D24'/%3E%3Ccircle cx='38' cy='29' r='2.4' fill='%232B1D24'/%3E%3Cpath d='M25 36q7 6 14 0' stroke='%232B1D24' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,69 +46,29 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 p{margin:0}
 h1,h2,h3{margin:0;font-weight:500}
-:focus-visible{outline:2px solid var(--berry);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid var(--berry);outline-offset:3px}
+:where(:focus-visible){border-radius:6px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding-inline:clamp(20px,4vw,48px)}
 .serif{font-family:var(--serif);font-variation-settings:"SOFT" 100}
 .skip{position:absolute;left:16px;top:-64px;z-index:100;background:var(--ink);color:var(--cream);padding:12px 16px;border-radius:10px;text-decoration:none;font-weight:500}
 .skip:focus{top:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* Intro curtain: EMC stroke-draw + ticket rule + split open every load */
-.pre{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;pointer-events:none}
-.pre-half{position:absolute;left:0;right:0;height:50.5%;background:var(--milk);transition:transform .72s cubic-bezier(.77,0,.18,1)}
-.pre-half.ph-t{top:0}.pre-half.ph-b{bottom:0}
-.pre.done .pre-half.ph-t{transform:translateY(-100%)}.pre.done .pre-half.ph-b{transform:translateY(100%)}
-.pre.enter .pre-half.ph-t{animation:phInT .55s cubic-bezier(.77,0,.18,1) both}
-.pre.enter .pre-half.ph-b{animation:phInB .55s cubic-bezier(.77,0,.18,1) both}
-.pre.enter .pre-in{opacity:0}
-@keyframes phInT{from{transform:translateY(-100%)}to{transform:none}}
-@keyframes phInB{from{transform:translateY(100%)}to{transform:none}}
-.pre-in{position:relative;display:grid;justify-items:center;gap:14px;transition:opacity .32s ease,transform .72s cubic-bezier(.77,0,.18,1)}
-.pre.done .pre-in{opacity:0;transform:scale(.94)}
-.pre-mark{width:min(520px,80vw);height:auto;overflow:visible}
-.pre-mark text{font:500 154px/1 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-4px;fill:transparent;stroke:var(--ink);stroke-width:2;stroke-dasharray:820;stroke-dashoffset:820;animation:emcdraw 1.05s cubic-bezier(.65,0,.35,1) forwards,emcfill .45s ease forwards}
-.pre-mark .pe{animation-delay:.05s,1.0s}
-.pre-mark .pm{stroke:var(--berry);animation-name:emcdraw,emcfillb;animation-delay:.18s,1.12s}
-.pre-mark .pr{animation-delay:.3s,1.22s}
-.pre-mark .pc{animation-delay:.42s,1.32s}
-@keyframes emcdraw{to{stroke-dashoffset:0}}
-@keyframes emcfill{to{fill:var(--ink);stroke-width:0}}
-@keyframes emcfillb{to{fill:var(--berry);stroke-width:0}}
-.pre-rule{display:block;width:min(280px,56vw);height:0;border-top:2px dashed var(--berry);transform:scaleX(0);animation:emcrule .65s var(--ease) 1.35s forwards}
-@keyframes emcrule{to{transform:scaleX(1)}}
-.pre-name,.pre-role{margin:0;text-transform:uppercase;opacity:0;animation:emctrack .75s var(--ease) forwards}
-.pre-name{font:600 clamp(.82rem,.65rem + .5vw,1rem)/1 var(--sans);color:var(--ink);animation-delay:1.5s}
-.pre-role{font:500 .72rem/1 var(--mono);color:var(--matcha-ink);animation-delay:1.68s}
-@keyframes emctrack{from{opacity:0;letter-spacing:.7em}to{opacity:1;letter-spacing:.26em}}
-.no-pre .pre{display:none}
-
-/* Buttons: magnetic + radial center bloom + text roll */
-.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid transparent;font:500 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:color .42s var(--ease),border-color .42s var(--ease),background-color .42s var(--ease),transform .25s var(--ease)}
-.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:scale(0);opacity:0;transition:transform .52s var(--ease),opacity .22s ease}
-.btn:hover::before,.btn:focus-visible::before{transform:scale(1.12);opacity:1}
-.btn:active{transform:scale(.97)}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid transparent;font:500 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:color .16s var(--ease),border-color .16s var(--ease),background-color .16s var(--ease),transform .16s var(--ease)}
 .btn svg{width:18px;height:18px;position:relative;z-index:1}
 .btn-go{background:var(--matcha-ink);color:var(--paper)}
-.btn-go::before{background:radial-gradient(circle at 50% 50%,var(--berry) 0%,var(--berry-ink) 100%)}
-.btn-go:hover{border-color:var(--berry-ink);color:var(--paper)}
 .btn-quiet{background:var(--paper);color:var(--ink);border-color:var(--line-2)}
-.btn-quiet::before{background:radial-gradient(circle at 50% 50%,var(--milk) 0%,var(--milk-2) 100%)}
-.btn-quiet:hover{border-color:rgba(179,48,90,.42);color:var(--ink)}
-.nav-cta::before{background:radial-gradient(circle at 50% 50%,var(--matcha-ink) 0%,var(--matcha-deep) 100%)}
-.nav-cta:hover{color:var(--paper);border-color:var(--matcha-deep)}
-
-/* BrewedOps: scroll-progress */
-.scroll-prog{position:fixed;left:0;top:0;right:0;height:3px;z-index:100;pointer-events:none}
-.scroll-prog i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--berry),var(--matcha-ink));transform-origin:0 50%;transform:scaleX(0);will-change:transform}
 
 /* Nav + BrewedOps: nav-shrink-pill */
 .nav{position:sticky;top:0;z-index:50;background:var(--milk);transition:background-color .25s var(--ease),transform .35s var(--ease)}
 .nav-in{position:relative;display:flex;align-items:center;gap:32px;height:64px;transition:max-width .35s var(--ease),padding .35s var(--ease)}
 .nav-in::before{content:"";position:absolute;inset:0;z-index:-1;background:transparent;border:1px solid transparent;border-radius:0;transition:inset .35s var(--ease),border-radius .35s var(--ease),background-color .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease)}
 .nav.scrolled{background:transparent;transform:translateY(8px)}
+.nav.scrolled .nav-links a{color:var(--ink)}
 .nav.scrolled .nav-in{max-width:min(1120px,calc(100% - 32px));padding-inline:24px}
 .nav.scrolled .nav-in::before{
-  background:linear-gradient(135deg,rgba(255,255,255,.46) 0%,rgba(255,250,247,.22) 52%,rgba(252,230,233,.32) 100%);
+  background:linear-gradient(135deg,rgba(255,255,255,.62) 0%,rgba(255,250,247,.54) 52%,rgba(252,230,233,.56) 100%);
   -webkit-backdrop-filter:blur(22px) saturate(1.85);
   backdrop-filter:blur(22px) saturate(1.85);
   border-color:rgba(255,255,255,.68);
@@ -119,14 +82,13 @@ h1,h2,h3{margin:0;font-weight:500}
 .nav-links a:hover,.nav-links a[aria-current="true"]{color:var(--ink)}
 .nav-links a[aria-current="true"]{box-shadow:inset 0 -2px 0 var(--berry)}
 .nav-cta{min-height:36px;padding:0 16px;border-radius:10px;background:var(--ink);color:var(--cream);font-size:14px}
-.nav-cta:hover{background:#45303A}
 .menu-btn{display:none;margin-left:auto;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line-2);background:var(--paper);font:500 14px/1 var(--sans);color:var(--ink);cursor:pointer}
 
 /* Hero */
 .hero{position:relative;background:var(--milk);padding:32px 0 96px;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,5vw,80px);align-items:center;min-height:min(calc(100svh - 96px),760px)}
 .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,2.2rem + 3.1vw,74px);line-height:1.04;font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.025em;color:var(--ink)}
-.hero h1 span{color:var(--berry)}
+.hero h1 span{display:block;color:var(--berry)}
 .hero-sub{margin-top:24px;max-width:34rem;font-size:19px;line-height:1.55;color:var(--ink-2)}
 .hero-sub b{font-weight:600;color:var(--ink)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
@@ -144,12 +106,18 @@ h1,h2,h3{margin:0;font-weight:500}
 .plx-far{bottom:96px;z-index:1}
 .plx-mid{bottom:46px;z-index:2}
 .plx-near{bottom:0;z-index:3}
+h2,h3{text-wrap:balance}
 .hero .wrap{position:relative;z-index:4}
 .hero .photo,.hero .ticket,.p-note{will-change:transform}
-@media (max-width:760px){.plx-sun{width:84px;height:84px;right:6%;bottom:110px}.plx-far{bottom:46px}.plx-mid{bottom:20px}.plx-band{height:clamp(68px,16vw,96px);clip-path:inset(-72px 0 0 0)}.photo-tag{top:6px;right:0}}
+@media (max-width:760px){.plx-sun{width:84px;height:84px;right:6%;bottom:110px}.plx-far{bottom:46px}.plx-mid{bottom:20px}.plx-band{height:clamp(68px,16vw,96px);clip-path:inset(-72px 0 0 0)}}
 @media (prefers-reduced-motion:reduce){.plx-layer,.plx-sun,.hero .photo,.hero .ticket,.p-note{transform:none!important}}
 
 /* Scene: portrait sits high and clear; sleeker live ticket tucked lower-left so her blazer & arms show */
+.handle{margin:16px 0 0;font:500 17px/1.35 var(--sans);color:var(--ink-2)}
+.handle .hw{font:600 17px/1 var(--sans);color:var(--berry);display:inline;white-space:nowrap}
+.handle .hw::after{content:"";display:inline-block;width:2px;height:.95em;margin-left:3px;vertical-align:-.12em;background:var(--berry);animation:hcaret 1s steps(1) infinite}
+.handle .hw i{font-style:normal;color:var(--ink-3)}
+@keyframes hcaret{50%{opacity:0}}
 .scene{position:relative;padding:0 0 216px 144px}
 .photo{position:relative;margin:0 0 0 auto;width:100%;max-width:460px;aspect-ratio:960/1037;border-radius:0;overflow:visible;background:transparent;box-shadow:none}
 .photo img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 22px 32px rgba(80,30,50,.18));-webkit-mask-image:linear-gradient(to bottom,#000 94%,transparent 100%);mask-image:linear-gradient(to bottom,#000 94%,transparent 100%)}
@@ -191,14 +159,11 @@ h1,h2,h3{margin:0;font-weight:500}
 .mood{width:36px;height:36px;flex:none}
 .mood .face{fill:#F7A88E;transition:fill .5s var(--ease)}
 .mood .brow{stroke:var(--ink);stroke-width:2;stroke-linecap:round;transition:opacity .4s var(--ease)}
-.mood .mouth{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;d:path("M12 25 Q18 20 24 25");transition:d .5s var(--ease)}
+.mood .mouth{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;transition:d .5s var(--ease)}
 .mood .blush{fill:#F28CA6;opacity:0;transition:opacity .4s var(--ease)}
 .ticket[data-mood="1"] .mood .face{fill:var(--butter)}
-.ticket[data-mood="1"] .mood .mouth{d:path("M12.5 23.5 Q18 23.5 23.5 23.5")}
 .ticket[data-mood="1"] .mood .brow{opacity:0}
 .ticket[data-mood="2"] .mood .face,.ticket[data-mood="3"] .mood .face{fill:var(--matcha)}
-.ticket[data-mood="2"] .mood .mouth{d:path("M12.5 22 Q18 26 23.5 22")}
-.ticket[data-mood="3"] .mood .mouth{d:path("M12 21.5 Q18 28 24 21.5")}
 .ticket[data-mood="2"] .mood .brow,.ticket[data-mood="3"] .mood .brow{opacity:0}
 .ticket[data-mood="3"] .mood .blush{opacity:.7}
 .meter-wrap{flex:1;min-width:0}
@@ -213,19 +178,6 @@ h1,h2,h3{margin:0;font-weight:500}
 .ticket.done .stamp{animation:stamp .34s var(--ease) forwards}
 @keyframes stamp{0%{opacity:0;transform:rotate(-8deg) scale(1.5)}70%{opacity:1;transform:rotate(-8deg) scale(.96)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
 
-/* BrewedOps: buttons-text-roll */
-.roll .rw{display:inline-block;height:1.15em;line-height:1.15em;overflow:hidden;vertical-align:middle}
-.roll .rw span{display:block;transition:transform .38s var(--ease)}
-.roll:hover .rw span,.roll:focus-visible .rw span{transform:translateY(-100%)}
-
-/* 5. Capability strip (hover glow + proximity lift + berry underline) */
-.capline{position:relative;border-bottom:1px solid var(--line);background:radial-gradient(280px 120px at var(--gx,-400px) 50%,rgba(248,211,218,.65),transparent 72%),var(--paper);overflow:hidden}
-.capline ul{list-style:none;margin:0 auto;padding-block:24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.capline li{--p:0;position:relative;font:500 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:color-mix(in srgb,var(--berry) calc(var(--p)*100%),var(--ink-2));transform:translateY(calc(var(--p)*-2px));transition:color .2s var(--ease),transform .28s var(--ease);cursor:default}
-.capline li::after{content:"";position:absolute;left:0;right:.12em;bottom:-8px;height:2px;border-radius:2px;background:var(--berry);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
-.capline li.near::after{transform:scaleX(1)}
-@media (max-width:920px){.capline ul{flex-wrap:wrap;justify-content:center;gap:14px 24px}}
-
 /* 6. About journey line + 4 Home Office spec cards */
 .journey{list-style:none;margin:32px 0 0;padding:0 0 0 28px;position:relative;display:grid;gap:20px}
 .journey::before,.journey::after{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px}
@@ -236,44 +188,16 @@ h1,h2,h3{margin:0;font-weight:500}
 .journey li.hit::before{background:var(--berry);border-color:var(--berry);box-shadow:0 0 0 4px rgba(179,48,90,.16)}
 .journey b{font:600 15px/1.3 var(--sans);color:var(--ink)}
 .journey span{font:400 13.5px/1.4 var(--sans);color:var(--ink-2)}
-.setup-eye{margin:32px 0 14px;font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--matcha-ink)}
+.setup-eye{margin:32px 0 14px;font:500 16px/1 var(--sans);color:var(--ink)}
 .specs{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.spec{position:relative;padding:18px 18px 16px;border:1px solid var(--line);border-radius:16px;background:var(--paper);overflow:hidden;transition:transform .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease)}
-.spec::after{content:"";position:absolute;inset:0;background:radial-gradient(200px circle at var(--mx,-300px) var(--my,-300px),rgba(248,211,218,.55),transparent 65%);pointer-events:none}
-.spec:hover{transform:translateY(-3px);border-color:rgba(179,48,90,.32);box-shadow:0 14px 28px -22px rgba(179,48,90,.35)}
+.spec{position:relative;padding:18px 18px 16px;border:1px solid var(--line);border-radius:16px;background:var(--paper);overflow:hidden}
 .spec svg{position:relative;z-index:1;width:22px;height:22px;fill:none;stroke:var(--berry);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}
-.spec dt{position:relative;z-index:1;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.spec dt{position:relative;z-index:1;font:400 13px/1.2 var(--sans);color:var(--ink-3)}
 .spec dd{position:relative;z-index:1;margin:6px 0 0;font:600 15px/1.35 var(--sans);color:var(--ink)}
 @media (max-width:520px){.specs{grid-template-columns:1fr}}
 
-/* 7. Interactive hero text: letter color shift + scramble handle phrase */
-.hero h1 .hc{display:inline;color:color-mix(in srgb,var(--berry) calc(var(--h,0)*100%),var(--ink));transition:color .18s ease}
-.hero h1 span .hc{color:color-mix(in srgb,var(--ink) calc(var(--h,0)*100%),var(--berry))}
-.handle{margin:16px 0 0;font:500 17px/1.35 var(--sans);color:var(--ink-2)}
-.handle .hw{font:600 17px/1 var(--sans);color:var(--berry);display:inline;white-space:nowrap}
-.handle .hw::after{content:"";display:inline-block;width:2px;height:.95em;margin-left:3px;vertical-align:-.12em;background:var(--berry);animation:hcaret 1s steps(1) infinite}
-.handle .hw i{font-style:normal;color:var(--ink-3)}
-@keyframes hcaret{50%{opacity:0}}
-
-/* 8. Girly custom cursor follower (berry dot + blush heart/ring) */
-@media (hover:hover) and (pointer:fine){
-  .cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);will-change:transform}
-  .cur-dot{width:8px;height:8px;border-radius:50%;background:var(--berry);box-shadow:0 0 0 3px rgba(248,211,218,.55);transition:transform .16s var(--ease),opacity .2s ease}
-  .cur-ring{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(179,48,90,.42);background:rgba(252,230,233,.16);transition:width .24s var(--ease),height .24s var(--ease),border-color .2s ease,background-color .2s ease,opacity .2s ease}
-  .cur-ring::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;transform:translate(-50%,-50%) scale(0);opacity:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23B3305A'%3E%3Cpath d='M12 21s-7-4.4-9.3-8.6C1 9.2 3.1 5.5 6.8 5.5c2 0 3.7 1 5.2 2.9 1.5-1.9 3.2-2.9 5.2-2.9 3.7 0 5.8 3.7 4.1 6.9C19 16.6 12 21 12 21z'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .24s var(--ease),opacity .2s ease}
-  body.cur-hov .cur-ring{width:46px;height:46px;border-color:rgba(179,48,90,.65);background:rgba(252,230,233,.32)}
-  body.cur-hov .cur-ring::after{transform:translate(-50%,-50%) scale(1);opacity:.78}
-  body.cur-hov .cur-dot{opacity:0}
-}
-@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cur-dot,.cur-ring{display:none!important}}
-
-/* 9. Header name shimmer + live blinking/watching matcha logo buddy */
-.logo-name{background:linear-gradient(100deg,var(--ink) 0 38%,#D46A8A 46%,var(--berry) 51%,var(--ink) 62% 100%);background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ehraSweep 5.5s cubic-bezier(.45,0,.2,1) infinite}
-.logo:hover .logo-name{animation-duration:1.5s}
-@keyframes ehraSweep{0%{background-position:100% 0}55%,100%{background-position:0 0}}
+/* Logo face: blinks and looks around */
 .logo-face{overflow:visible;transition:transform .3s var(--ease)}
-.logo:hover .logo-face{animation:faceWiggle .55s ease}
-@keyframes faceWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) scale(1.08)}55%{transform:rotate(10deg) scale(1.08)}80%{transform:rotate(-5deg)}}
 .logo-face .l-eye{transform-box:fill-box;transform-origin:center;transition:transform .12s ease}
 .logo-face.blink .l-eye{transform:scaleY(.18)}
 .logo-face .l-pupil{transition:transform .12s linear}
@@ -287,6 +211,7 @@ h1,h2,h3{margin:0;font-weight:500}
 .plx-band .pb-l:nth-child(1){z-index:1}
 .plx-band .pb-l:nth-child(2){z-index:2}
 .plx-band .pb-l:nth-child(3){z-index:3}
+.plx-band .pb-l:last-child{bottom:-3px}
 .pb-exp-in .pb-l:nth-child(1)::after{background:#F3CBD5}
 .pb-exp-in .pb-l:nth-child(2)::after{background:#C9DFBC}
 .pb-exp-out .pb-l:nth-child(1)::after{background:#C9DFBC}
@@ -310,28 +235,14 @@ h1,h2,h3{margin:0;font-weight:500}
 .pour-cup:hover .pc-pct{opacity:1;transform:none}
 @media (max-width:640px){.pour-cup{right:12px;bottom:12px}.pour-cup svg{width:38px;height:54px}}
 
-/* Numbers: eye focus hierarchy — strong figures, inline accent units, quiet labels */
-.numbers{padding:56px 0;border-bottom:1px solid var(--line);background:var(--cream)}
-.num-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.num{position:relative;padding:28px 24px 24px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 26px -22px rgba(80,30,50,.28);opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease),transform .45s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease)}
-.num.in{opacity:1;transform:none}
-.num:hover{transform:translateY(-3px);border-color:rgba(179,48,90,.28);box-shadow:0 18px 34px -22px rgba(80,30,50,.32)}
-.num::before{content:"";position:absolute;left:24px;top:0;width:36px;height:3px;border-radius:0 0 3px 3px;background:var(--berry);opacity:.85}
-.num:nth-child(even)::before{background:var(--matcha-ink)}
-.num b{display:flex;align-items:baseline;gap:5px;font-family:var(--serif);font-weight:500;font-size:clamp(44px,3.2vw,60px);line-height:1;font-variation-settings:"SOFT" 100,"opsz" 144;font-variant-numeric:tabular-nums;color:var(--ink);letter-spacing:-.025em}
-.num b .count{display:inline;margin:0;font:inherit;color:inherit}
-.num b small{font:500 20px/1 var(--serif);color:var(--berry);letter-spacing:0}
-.num:nth-child(even) b small{color:var(--matcha-ink)}
-.num > span{display:block;margin-top:14px;font:500 14px/1.45 var(--sans);color:var(--ink-2)}
-/* Cute 7s repeating wave pop on stat cards */
-.num.wave{animation:numHop .68s cubic-bezier(.34,1.56,.64,1)}
-.num.wave::before{animation:barStretch .75s var(--ease)}
-.num.wave b{animation:numPop .68s cubic-bezier(.34,1.56,.64,1)}
-@keyframes numHop{0%{transform:translateY(0) scale(1)}38%{transform:translateY(-6px) scale(1.025)}72%{transform:translateY(1px) scale(.99)}100%{transform:translateY(0) scale(1)}}
-@keyframes barStretch{0%{width:36px}42%{width:calc(100% - 48px)}100%{width:36px}}
-@keyframes numPop{0%{transform:scale(1)}40%{transform:scale(1.12);color:var(--berry)}75%{transform:scale(.97)}100%{transform:scale(1)}}
-.num:nth-child(even).wave b{animation-name:numPopGreen}
-@keyframes numPopGreen{0%{transform:scale(1)}40%{transform:scale(1.12);color:var(--matcha-ink)}75%{transform:scale(.97)}100%{transform:scale(1)}}
+/* Numbers */
+.numbers{background:var(--cream)}
+.num-row{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px 40px;padding-block:32px;position:relative}
+.num-row::before{content:"";position:absolute;left:clamp(20px,4vw,48px);right:clamp(20px,4vw,48px);top:0;border-top:2px dashed var(--line-2)}
+.num{display:grid;gap:4px;align-content:start;grid-template-rows:44px auto;max-width:200px}
+.num b{font:500 40px/1 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.num b small{margin-left:5px;font:500 18px/1 var(--serif);color:var(--ink-2);letter-spacing:0}
+.num > span{font-size:15px;line-height:1.45;color:var(--ink-2)}
 
 /* BrewedOps: scroll-text-ink on opening summary paragraph */
 .ink-text .w{color:rgba(43,29,36,.22);transition:color .28s var(--ease)}
@@ -346,27 +257,16 @@ h1,h2,h3{margin:0;font-weight:500}
 .role::before{content:"";position:absolute;left:-32px;top:37px;width:16px;height:16px;border-radius:50%;background:var(--matcha-milk);border:2px solid rgba(47,85,54,.35);z-index:1;transition:background-color .22s ease,border-color .22s ease,box-shadow .35s ease}
 .role::after{content:"";position:absolute;left:-32px;top:37px;width:16px;height:16px;border-radius:50%;border:2px solid var(--matcha-ink);opacity:0;pointer-events:none;box-sizing:border-box;z-index:0}
 .role:first-child::before,.role:first-child::after{top:5px}
-.role.hit::before{background:var(--matcha-ink);border-color:var(--matcha-ink);box-shadow:0 0 0 5px rgba(60,104,68,.18),0 0 22px 2px rgba(60,104,68,.42);animation:dotpop .68s cubic-bezier(.2,1.6,.4,1)}
-.role.hit::after{animation:dotwave .85s var(--ease)}
-.role h3{transform-origin:0 60%;transition:color .25s ease,transform .45s cubic-bezier(.2,1.5,.4,1)}
-.role.hit h3{color:var(--matcha-deep);animation:rolepop .6s cubic-bezier(.2,1.5,.4,1)}
-@keyframes dotpop{0%{transform:scale(1)}35%{transform:scale(2.1)}65%{transform:scale(.88)}100%{transform:scale(1)}}
-@keyframes dotwave{0%{transform:scale(1);opacity:.85}100%{transform:scale(5.2);opacity:0}}
-@keyframes rolepop{0%{transform:scale(1)}35%{transform:scale(1.045)}100%{transform:scale(1)}}
-
-/* BrewedOps: cards-spotlight-border on more cards & stat cards */
-.card{position:relative;transition:transform .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease)}
-.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;background:radial-gradient(240px circle at var(--mx,-400px) var(--my,-400px),rgba(179,48,90,.42),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.card:hover{transform:translateY(-2px);box-shadow:0 16px 32px -24px rgba(80,30,50,.28)}
-
+.role.hit::before{background:var(--matcha-ink);border-color:var(--matcha-ink);box-shadow:0 0 0 4px rgba(60,104,68,.16)}
+.role h3{transform-origin:0 60%;transition:color .25s ease}
+.role.hit h3{color:var(--matcha-deep)}
 /* BrewedOps: scroll-triggered reveal for headings & skill rows */
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 
 /* Sections */
 .sec{padding:112px 0}
-.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:16px;font:500 15px/1 var(--sans);color:var(--berry)}
-.eyebrow svg{width:18px;height:18px}
+.eyebrow{margin-bottom:12px;font:500 15px/1 var(--sans);color:var(--berry)}
 .sec h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,1.6rem + 2vw,52px);line-height:1.08;font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.02em;max-width:18ch}
 .lede{margin-top:16px;max-width:36rem;font-size:18px;line-height:1.6;color:var(--ink-2)}
 
@@ -426,9 +326,13 @@ h1,h2,h3{margin:0;font-weight:500}
 .p-page{position:relative;padding:40px 48px 48px 72px;min-height:420px;background:
   linear-gradient(90deg,transparent 47px,rgba(179,48,90,.28) 47px 48px,transparent 48px),
   repeating-linear-gradient(180deg,transparent 0 31px,rgba(43,29,36,.07) 31px 32px);background-position:0 0,0 8px}
-.p-page > *{transition:opacity .2s var(--ease),transform .2s var(--ease)}
-.p-page.swap > *{opacity:0;transform:translateY(6px)}
-.p-num{font:500 13px/32px var(--mono);color:var(--berry)}
+/* The page holds here while scroll steps through the seven areas; the script sets the heights */
+.va-pin.on{position:sticky}
+/* one pill slides between the tabs */
+.p-tabs{position:relative}
+.p-pill{position:absolute;left:0;top:0;border-radius:12px;background:var(--paper);box-shadow:0 1px 2px rgba(43,29,36,.06),0 8px 16px -12px rgba(80,30,50,.35);transition:transform .45s cubic-bezier(.34,1.4,.64,1),width .3s var(--ease)}
+.p-tab{position:relative}
+.p-tabs:has(.p-pill) .p-tab[aria-selected="true"]{background:none;box-shadow:none}
 .p-page h3{font-family:var(--serif);font-weight:500;font-size:36px;line-height:64px;font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.015em}
 .p-desc{max-width:36rem;font-size:18px;line-height:32px;color:var(--ink-2)}
 .p-tools-label{margin-top:32px;font-size:14px;line-height:32px;color:var(--ink-3)}
@@ -447,11 +351,126 @@ h1,h2,h3{margin:0;font-weight:500}
 .skill-row.ai dd img{width:18px;height:18px;object-fit:contain;flex:none}
 .skill-row.ai dd img.dark-icon{filter:brightness(0) opacity(.86)}
 
+/* Work samples: support and admin, then the cafe campaign, then the reels */
+.work{padding-top:0}
+.reels{margin-top:96px}
+.reels .group{margin-top:0}
+.group + .lede{margin-top:8px}
+.reels{--h:clamp(480px,47vw,600px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.62fr);gap:clamp(32px,5vw,72px);align-items:stretch}
+.reels-copy{display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.reel-notes{display:grid;border-top:2px dashed var(--line-2);padding-top:24px}
+.reel-note{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(6px);transition:opacity .2s var(--ease),transform .3s var(--ease),visibility 0s .2s}
+.reel-note.on{visibility:visible;opacity:1;transform:none;transition-delay:.12s,.12s,0s}
+.reel-note h4{margin:0;font:500 28px/1.2 var(--serif);font-variation-settings:"SOFT" 100}
+.reel-note .job{margin-bottom:8px;font-size:15px;color:var(--matcha-ink);font-weight:500}
+.reel-note p{color:var(--ink-2)}
+.reel-note h4 + p{margin-top:8px}
+.reel-note .btn{margin-top:20px}
+/* BrewedOps Motion Library: Expanding panels */
+.reel-stage{display:flex;gap:12px;height:var(--h)}
+.reel{position:relative;flex:1 1 0;min-width:0;border-radius:20px;overflow:hidden;background:var(--matcha-deep);transition:flex-grow .6s var(--ease),flex-basis .6s var(--ease)}
+.reel.on{flex:0 0 calc(var(--h)*9/16)}
+.reel video,.reel .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel .cover{transition:opacity .4s var(--ease)}
+.reel.on .cover{opacity:0}
+.reel-pick{position:absolute;inset:0;width:100%;padding:0 16px 20px;display:flex;align-items:flex-end;border:0;border-radius:inherit;background:linear-gradient(to top,rgba(24,32,26,.72),rgba(24,32,26,0) 45%);color:var(--paper);text-align:left;font:500 20px/1.2 var(--serif);font-variation-settings:"SOFT" 100;cursor:pointer;transition:opacity .25s var(--ease)}
+.reel-pick span{max-width:9em}
+.reel.on .reel-pick{opacity:0;pointer-events:none;visibility:hidden}
+.reel-pick:focus-visible,.reel-ui button:focus-visible{outline-color:var(--paper);outline-offset:-5px}
+.reel-ui{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:40px 12px 12px;background:linear-gradient(to top,rgba(24,32,26,.6),rgba(24,32,26,0));opacity:0;visibility:hidden;transition:opacity .3s var(--ease)}
+.reel.on .reel-ui{opacity:1;visibility:visible;transition-delay:.3s}
+.reel-ui button{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:rgba(24,32,26,.5);color:var(--paper);cursor:pointer;transition:background-color .16s var(--ease)}
+.reel-ui button:hover{background:rgba(24,32,26,.8)}
+.reel-ui svg{width:20px;height:20px}
+.reel-bar{flex:1;height:3px;border-radius:2px;background:rgba(255,253,250,.36);overflow:hidden}
+.reel-bar i{display:block;height:100%;background:var(--paper);transform-origin:0 50%;transform:scaleX(0)}
+/* BrewedOps Motion Library: Play button morph */
+.pp{position:relative;display:block;width:16px;height:18px}
+.pp i{position:absolute;top:0;bottom:0;width:50%;background:currentColor;transition:clip-path .3s var(--ease)}
+.pp i:first-child{left:0;clip-path:polygon(0 0,100% 25%,100% 75%,0 100%)}
+.pp i:last-child{left:50%;clip-path:polygon(0 25%,100% 50%,100% 50%,0 75%)}
+.playing .pp i:first-child{clip-path:polygon(0 0,70% 0,70% 100%,0 100%)}
+.playing .pp i:last-child{clip-path:polygon(30% 0,100% 0,100% 100%,30% 100%)}
+/* the clapperboard claps now and then, and at once on hover */
+.btn-shots{background:var(--berry);color:#fff;box-shadow:0 10px 20px -10px rgba(179,48,90,.7)}
+.btn-shots .clap{width:24px;height:24px;overflow:visible;flex:none}
+.clap-top{transform-origin:3.5px 9px;animation:clap 3.2s infinite}
+.btn-shots .clap{animation:clap-hop 3.2s infinite}
+.btn-shots:hover .clap-top,.btn-shots:hover .clap{animation-duration:.9s}
+@keyframes clap{0%,55%,82%,100%{transform:none}70%{transform:rotate(-26deg)}76%{transform:rotate(0)}79%{transform:rotate(-7deg)}}
+@keyframes clap-hop{0%,74%,90%,100%{transform:none}78%{transform:translateY(2px) scale(1.1,.9)}84%{transform:translateY(-3px) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.clap-top,.btn-shots .clap{animation:none}}
+.reel-ui .snd-on{display:none}
+.sound .snd-on{display:block}.sound .snd-off{display:none}
+.reel-dots{display:none}
+
+.group{margin-top:96px;font:500 32px/1.2 var(--serif);font-variation-settings:"SOFT" 100;letter-spacing:-.01em}
+.piece{-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;color:inherit;text-decoration:none}
+.piece:focus-visible{outline-offset:12px;border-radius:20px}
+/* four equal windows, the right column hangs lower; the gaps allow for the sills, so all four sides look equal */
+.desk{--drop:96px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 64px;margin-top:56px;padding-bottom:var(--drop)}
+.piece:nth-child(even){position:relative;top:var(--drop)}
+/* Sample windows: the real page sits behind the glass. After BrewedOps Motion Library: Inner parallax window, Zoom through */
+.win{--f:var(--matcha);--shade:43,60,34;position:relative;padding:14px;border-radius:28px 28px 6px 6px;background:var(--f);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 2px 0 0 rgba(255,255,255,.28),inset -2px 0 0 rgba(var(--shade),.12),0 1px 2px rgba(43,29,36,.14),0 26px 40px -26px rgba(80,30,50,.45)}
+.win.pink{--f:#F3B9C6;--shade:110,30,55}
+.win.butter{--f:#F7DC8C;--shade:110,78,10}
+.win.milk{--f:#FFFDFA;--shade:90,60,60}
+/* the walls between the frame and the opening. Scroll moves them with transforms only, so nothing is laid out or painted again */
+.win-wall{--d:clamp(24px,3.7vw,54px);--t:calc(var(--d)*1.05);--b:calc(var(--d)*.95);position:relative;padding:var(--t) var(--d) var(--b)}
+.win-walls{position:absolute;inset:0;overflow:hidden;border-radius:16px 16px 3px 3px;background:color-mix(in srgb,var(--f) 76%,rgb(var(--shade)));box-shadow:0 0 0 1px rgba(var(--shade),.28)}
+.win-walls i{position:absolute;will-change:transform}
+.win-walls i:nth-child(1){inset:0 auto 0 0;width:var(--d);background:color-mix(in srgb,var(--f) 76%,rgb(var(--shade)));clip-path:polygon(0 0,100% var(--t),100% calc(100% - var(--b)),0 100%);transform-origin:0 0}
+.win-walls i:nth-child(2){inset:0 0 0 auto;width:var(--d);background:color-mix(in srgb,var(--f) 88%,rgb(var(--shade)));clip-path:polygon(100% 0,0 var(--t),0 calc(100% - var(--b)),100% 100%);transform-origin:100% 0}
+.win-walls i:nth-child(3){inset:0 0 auto;height:var(--t);background:color-mix(in srgb,var(--f) 62%,rgb(var(--shade)));clip-path:polygon(0 0,100% 0,calc(100% - var(--d)) 100%,var(--d) 100%);transform-origin:0 0}
+.win-walls i:nth-child(4){inset:auto 0 0;height:var(--b);background:color-mix(in srgb,var(--f) 70%,#fff);clip-path:polygon(0 100%,100% 100%,calc(100% - var(--d)) 0,var(--d) 0);transform-origin:0 100%}
+.win-hole{position:relative;will-change:transform}
+.win-view{position:relative;aspect-ratio:1.5;overflow:hidden;background:var(--milk)}
+.win-view iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .5s var(--ease)}
+.win-view iframe.in{opacity:1}
+/* no glass: only the shadow that the frame drops onto the page behind it */
+.win-shade{position:absolute;inset:0;pointer-events:none;transition:opacity .4s var(--ease);box-shadow:inset 0 44px 40px -26px rgba(var(--shade),.55),inset 34px 0 38px -26px rgba(var(--shade),.42),inset -18px 0 26px -20px rgba(var(--shade),.3),inset 0 0 0 1px rgba(var(--shade),.3)}
+.win-sill{position:absolute;left:-12px;right:-12px;bottom:-16px;height:20px;border-radius:4px 4px 7px 7px;background:linear-gradient(color-mix(in srgb,var(--f) 60%,#fff) 0 8px,color-mix(in srgb,var(--f) 86%,rgb(var(--shade))) 8.5px);box-shadow:0 14px 18px -10px rgba(80,30,50,.42)}
+.returning{background:var(--milk)}
+.returning,.peeking{scroll-behavior:auto} /* else the browser glides to the old position during the zoom */
+.returning body{visibility:hidden}
+.peeking,.peeking body{overflow:hidden;overflow-anchor:none} /* anchoring would scroll the enlarged page */
+.warm main,.peeking main{will-change:transform} /* one drawing for the whole zoom, else the browser redraws the page at each size and drops frames */
+.peeking main{pointer-events:none}
+.peeking .work,.peeking .piece.on,.peeking .piece.on .win-hole,.peeking .piece.on .win-view{position:relative;z-index:5}
+.peeking .piece.on .win-shade{opacity:0}
+.peeking .pour-cup,.away{visibility:hidden}
+
+/* Button hover: the drink pours up inside, the button hops, the icon plays along. samples.css has the same block */
+.btn{--pour:var(--berry);--spring:cubic-bezier(.34,2.2,.5,1);position:relative;isolation:isolate;overflow:hidden;transition:color .2s var(--ease),border-color .2s var(--ease),transform .16s var(--ease),translate .45s var(--spring),rotate .45s var(--spring),opacity .45s var(--ease)}
+.btn::before{content:"";position:absolute;z-index:-1;left:-15%;top:0;width:130%;aspect-ratio:1;border-radius:41%;background:var(--pour);transform:translateY(64px);transition:transform .6s var(--ease)}
+.btn:active{transform:scale(.94)}
+.btn-quiet{--pour:var(--milk-2)}
+.btn-shots{--pour:var(--matcha-ink)}
+@media (hover:hover){
+  .btn:hover{translate:0 -3px;rotate:-1.5deg}
+  .btn:hover::before{transform:translateY(-18%) rotate(70deg)}
+  .btn:not(.btn-shots):hover svg{animation:icon-wiggle .6s var(--ease)}
+  .copy,.t-pause,.reel-ui button,.menu-btn{transition:scale .4s cubic-bezier(.34,2.2,.5,1),background-color .16s var(--ease),color .16s var(--ease)}
+  .copy:hover,.t-pause:hover,.reel-ui button:hover,.menu-btn:hover{scale:1.1}
+}
+@keyframes icon-wiggle{25%{transform:rotate(-16deg) scale(1.15)}50%{transform:rotate(13deg) scale(1.15)}75%{transform:rotate(-7deg)}}
+@media (prefers-reduced-motion:reduce){.btn:hover,.copy:hover,.t-pause:hover,.reel-ui button:hover,.menu-btn:hover{translate:none;rotate:none;scale:none}.btn:hover svg{animation:none!important}}
+
+/* The playing reel carries over to its own page (browsers without support just load it) */
+@view-transition{navigation:auto}
+.reel.on{view-transition-name:reel}
+
 /* Education and outside work */
 .more{padding-top:0}
 .more-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
 .card{padding:32px;border-radius:20px;background:var(--paper);border:1px solid var(--line)}
 .card h3{margin-top:8px;font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.2;font-variation-settings:"SOFT" 100}
+.edu{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.cap{flex:none;width:clamp(92px,13vw,172px);height:auto;transform:rotate(-7deg)}
+.cap .tassel{transform-origin:154px 62px}
+.edu:hover .tassel{animation:tassel 1.4s ease-in-out}
+@keyframes tassel{20%{transform:rotate(13deg)}45%{transform:rotate(-9deg)}70%{transform:rotate(4deg)}}
 .card .meta{margin-top:8px;font-size:15px;color:var(--ink-2)}
 .likes{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:4px}
 .likes li{display:flex;align-items:center;gap:12px;min-height:44px;font-size:16px;color:var(--ink)}
@@ -484,14 +503,9 @@ a.c-v:hover{color:var(--berry)}
 
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-top:96px;padding:28px 0 24px;border-top:1px solid rgba(43,29,36,.12);font-size:14px;color:var(--ink-2)}
 .to-top-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-left:auto}
-.tt-chev{display:grid;justify-items:center;margin-top:-36px}
-.tt-chev svg{display:block;width:48px;height:16px;margin-top:-5px;fill:none;stroke:var(--berry);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;animation:ttchev 1.35s cubic-bezier(.45,0,.55,1) infinite}
-.tt-chev svg:nth-child(2){animation-delay:.18s}
-@keyframes ttchev{0%{opacity:0;transform:translateY(8px)}40%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
 .to-top{min-height:42px;padding:0 20px;border-radius:999px;background:var(--paper);color:var(--ink);border-color:var(--line-2);font-size:14px;font-weight:500}
-.to-top::before{background:radial-gradient(circle at 50% 50%,var(--berry) 0%,var(--berry-ink) 100%)}
-.to-top:hover{color:var(--paper);border-color:var(--berry-ink)}
-@media (max-width:640px){.to-top-wrap{margin-left:0}.tt-chev{margin-top:-12px}}
+.to-top{--pour:var(--matcha)}
+@media (max-width:640px){.to-top-wrap{margin-left:0}}
 .wordmark{margin:0;overflow:hidden;line-height:.8;text-align:center}
 .wordmark span{display:block;font:500 clamp(120px,27vw,380px)/.8 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.04em;color:var(--milk);transform:translateY(calc((1 - var(--wm,1)) * 40%))}
 
@@ -507,6 +521,16 @@ a.c-v:hover{color:var(--berry)}
   .p-tab{flex:none}
   .p-note{position:static;margin-top:32px;transform:rotate(1.5deg)}
   .more-grid{grid-template-columns:1fr}
+  .reels{display:flex;flex-direction:column;gap:24px}
+  .reels-copy{display:contents}
+  .reel-notes{order:3;padding-top:20px}
+  /* BrewedOps Motion Library: Peek carousel */
+  .reel-stage{order:1;height:auto;margin-inline:calc(clamp(20px,4vw,48px)*-1);padding-inline:clamp(20px,4vw,48px);scroll-padding-inline:clamp(20px,4vw,48px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .reel-stage::-webkit-scrollbar{display:none}
+  .reel,.reel.on{flex:0 0 min(76vw,340px);aspect-ratio:9/16;scroll-snap-align:center;transition:none}
+  .reel-dots{order:2;display:flex;justify-content:center;gap:6px}
+  .reel-dots i{width:8px;height:8px;border-radius:4px;background:var(--line-2);transition:width .3s var(--ease),background-color .3s var(--ease)}
+  .reel-dots i.on{width:24px;background:var(--berry)}
 }
 @media (max-width:760px){
   .nav-links,.nav-cta{display:none}
@@ -514,12 +538,21 @@ a.c-v:hover{color:var(--berry)}
   .nav-links.open{display:flex;position:absolute;left:0;right:0;top:64px;flex-direction:column;gap:0;padding:8px 20px 16px;background:var(--cream);box-shadow:0 12px 24px -16px rgba(43,29,36,.3)}
   .nav-links.open a{padding:14px 0;border-bottom:1px solid var(--line)}
   .hero{padding:24px 0 64px}
+  .desk{--drop:0px;grid-template-columns:1fr}
+  .desk .piece{width:90%}
+  .desk .piece:nth-child(even){margin-left:10%}
+  .win-view{aspect-ratio:.9}
+  .group{margin-top:72px;font-size:28px}
+  .card{padding:24px}
+  .edu{gap:12px;align-items:flex-start}
+  .edu h3{font-size:24px}
   .hero h1{font-size:42px}
+  .photo-tag{top:-28px;right:0}
   .hero-sub{font-size:17px}
   .scene{padding:0}
   .photo{max-width:340px;margin:0 auto;aspect-ratio:960/1037}
   .photo img{-webkit-mask-image:none;mask-image:none}
-  .ticket{position:relative;left:auto;right:auto;bottom:auto;width:100%;margin-top:0}
+    .ticket{position:relative;left:auto;right:auto;bottom:auto;width:100%;margin-top:0}
   .stamp{left:8px;right:auto;top:-22px;font-size:15px;padding:5px 11px 6px}
   .nt-head{flex-wrap:wrap;gap:6px 12px;padding:18px 18px 12px}
   .nt-body{padding:8px 18px 20px}
@@ -527,9 +560,7 @@ a.c-v:hover{color:var(--berry)}
   .c-v{font-size:13.5px;overflow-wrap:anywhere}
   .nt-actions{flex-wrap:wrap}
   .nt-actions .btn{flex:1 1 110px;padding:0 14px;font-size:14px}
-  .num-row{grid-template-columns:1fr 1fr;gap:12px}
-  .num{padding:22px 18px 20px}
-  .num b{font-size:40px}
+  .num-row{grid-template-columns:1fr 1fr;gap:28px 24px}
   .roles{padding-left:26px}
   .role::before{left:-26px}
   .nav.scrolled{transform:none}
@@ -537,7 +568,7 @@ a.c-v:hover{color:var(--berry)}
   .nav.scrolled .nav-in::before{border-radius:0;border-left:0;border-right:0}
   .sec{padding:80px 0}
   .p-page{padding:32px 24px 40px 56px;background-position:-12px 0,0 8px}
-  .p-page h3{font-size:30px}
+  .p-page h3{font-size:30px;line-height:32px;padding:16px 0}
   .skill-row{grid-template-columns:1fr;gap:12px}
   .glance{grid-template-columns:1fr}
   .glance div:nth-child(odd){padding-right:0}
@@ -545,26 +576,30 @@ a.c-v:hover{color:var(--berry)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  @view-transition{navigation:none}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .enter,.num,.reveal{opacity:1;transform:none}
+  .enter,.reveal{opacity:1;transform:none}
   .ink-text .w{color:var(--ink)}
   .roles::after{transform:scaleY(1)}
   .receipt{transform:none}
 }
 </style>
+<script>
+/* coming back from a sample page: hold the first paint until the page is zoomed into its window */
+try {
+  var peekNav = performance.getEntriesByType('navigation')[0];
+  if (sessionStorage.peekFrom && (location.hash === '#samples' || (peekNav && peekNav.type === 'back_forward')) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('returning');
+    /* this page sets the scroll position itself, else the browser moves it again during the zoom */
+    history.scrollRestoration = 'manual';
+    addEventListener('pagehide', function () { history.scrollRestoration = 'auto'; });
+    setTimeout(function () { document.documentElement.classList.remove('returning'); }, 2500);
+  } else sessionStorage.removeItem('peekFrom');
+} catch (e) {}
+</script>
 </head>
 <body>
-<div class="pre" id="pre" role="status" aria-label="Loading Ehramica's portfolio">
-  <i class="pre-half ph-t" aria-hidden="true"></i><i class="pre-half ph-b" aria-hidden="true"></i>
-  <div class="pre-in" aria-hidden="true">
-    <svg class="pre-mark" viewBox="0 0 560 190"><text class="pe" x="112" y="152" text-anchor="middle">E</text><text class="pm" x="224" y="152" text-anchor="middle">H</text><text class="pr" x="336" y="152" text-anchor="middle">R</text><text class="pc" x="448" y="152" text-anchor="middle">A</text></svg>
-    <i class="pre-rule"></i>
-    <p class="pre-name">Ehramica</p>
-    <p class="pre-role">Escalation mentor · Executive VA</p>
-  </div>
-</div>
 <a class="skip" href="#main">Skip to content</a>
-<div class="scroll-prog" aria-hidden="true"><i id="scroll-bar"></i></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -595,11 +630,12 @@ a.c-v:hover{color:var(--berry)}
     <nav class="nav-links" id="nav-links" aria-label="Sections">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
-      <a href="#va">VA work</a>
+      <a href="#va">Training</a>
+      <a href="#samples">Samples</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn nav-cta roll" href="mailto:ehramicacabasag10@gmail.com"><span class="rw"><span>Email me</span><span aria-hidden="true">Email me</span></span></a>
+    <a class="btn nav-cta" href="mailto:ehramicacabasag10@gmail.com">Email me</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
   </div>
 </header>
@@ -613,13 +649,13 @@ a.c-v:hover{color:var(--berry)}
       <div class="plx-layer plx-near" data-plx="0.10"><svg viewBox="0 0 1440 190" preserveAspectRatio="none"><path fill="#C9DFBC" d="M0,92 C290,14 570,158 880,78 C1140,10 1310,126 1440,68 L1440,190 L0,190 Z"/></svg></div>
     </div>
     <div class="wrap hero-grid">
-      <div>
+      <div class="hero-text">
         <h1 id="hero-h" class="enter">I calm the call. <span>Then I clear your inbox.</span></h1>
         <p class="handle enter" id="hero-handle" style="--d:1" aria-label="I handle your customers, inbox, calendar, travel, escalations, content and week.">I handle your <span class="hw" id="hw" aria-hidden="true">customers</span></p>
-        <p class="hero-sub enter" id="hero-sub" style="--d:1"><b>Ehramica</b>, escalation mentor at Afni with 5 years in telco and healthcare support, now trained as an executive virtual assistant for remote teams.</p>
+        <p class="hero-sub enter" id="hero-sub" style="--d:1"><b>Ehramica</b>, escalation mentor at Afni with 5 years in telco and healthcare support, now trained as an executive virtual assistant and focused on social media for small brands.</p>
         <div class="hero-cta enter" style="--d:2">
-          <a class="btn btn-go mag roll" href="mailto:ehramicacabasag10@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span class="rw"><span>Email Ehra</span><span aria-hidden="true">Email Ehra</span></span></a>
-          <a class="btn btn-quiet mag roll" href="Ehramica_Cabasag_Resume.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-file"/></svg><span class="rw"><span>Resume</span><span aria-hidden="true">Resume</span></span></a>
+          <a class="btn btn-go" href="mailto:ehramicacabasag10@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
+          <a class="btn btn-quiet" href="Ehramica_Cabasag_Resume.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-file"/></svg>Resume</a>
         </div>
         <ul class="hero-facts enter" id="hero-facts" style="--d:3">
           <li><svg aria-hidden="true"><use href="#i-key"/></svg>65 wpm typing</li>
@@ -628,7 +664,7 @@ a.c-v:hover{color:var(--berry)}
         </ul>
       </div>
 
-      <div class="scene enter" style="--d:2">
+      <div class="scene">
         <figure class="photo">
           <img src="ehra-cutout.webp" width="960" height="1037" alt="Ehramica in a navy blazer, arms folded, smiling">
           <figcaption class="photo-tag"><i aria-hidden="true"></i>Open to remote roles</figcaption>
@@ -667,41 +703,29 @@ a.c-v:hover{color:var(--berry)}
     </div>
   </section>
 
-  <div class="plx-band wave-hero" style="background:#C9DFBC;height:clamp(48px,5vw,76px)" aria-hidden="true">
+  <div class="plx-band wave-hero" style="background:linear-gradient(#C9DFBC 90%,var(--cream) 90%);height:clamp(48px,5vw,76px)" aria-hidden="true">
     <div class="pb-l" data-band-plx="0" style="z-index:2"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path fill="#F8D3DA" d="M0,26 C260,72 520,-6 800,32 C1060,68 1260,2 1440,30 L1440,80 L0,80 Z"/></svg></div>
     <div class="pb-l" data-band-plx="0" style="z-index:3"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path fill="#FDF7F2" d="M0,48 C240,82 480,18 720,50 C960,82 1200,18 1440,48 L1440,80 L0,80 Z"/></svg></div>
   </div>
 
-  <section class="capline" id="capline" aria-label="Core services">
-    <ul class="wrap">
-      <li>Escalation support</li>
-      <li>Team coaching</li>
-      <li>Inbox zero</li>
-      <li>Calendar ops</li>
-      <li>HIPAA care</li>
-      <li>Social media</li>
-    </ul>
-  </section>
-
   <section class="numbers" aria-label="Track record">
     <div class="wrap num-row">
-      <div class="num"><b><span class="count" data-to="5">5</span><small>yrs</small></b><span>In BPO customer support</span></div>
-      <div class="num"><b><span class="count" data-to="2">2</span></b><span>Promotions at Afni, to SME then mentor</span></div>
-      <div class="num"><b><span class="count" data-to="65">65</span><small>wpm</small></b><span>Typing speed</span></div>
-      <div class="num"><b><span class="count" data-to="2">2</span></b><span>Industries, telco and healthcare</span></div>
+      <div class="num"><b>5<small>yrs</small></b><span>In BPO customer support</span></div>
+      <div class="num"><b>2</b><span>Promotions at Afni, to SME then mentor</span></div>
+      <div class="num"><b>65<small>wpm</small></b><span>Typing speed</span></div>
+      <div class="num"><b>2</b><span>Industries, telco and healthcare</span></div>
     </div>
   </section>
 
   <section class="sec" id="about" aria-labelledby="about-h">
     <div class="wrap about-grid">
       <div>
-        <p class="eyebrow">About Ehra</p>
         <h2 id="about-h">Five years on the phones, now running the desk behind them</h2>
         <dl class="glance">
           <div><dt>Now</dt><dd>Escalation mentor, Afni</dd></div>
           <div><dt>Degree</dt><dd>BS Marketing Management</dd></div>
           <div><dt>Setup</dt><dd>Mac + 27″ monitor</dd></div>
-          <div><dt>Looking for</dt><dd>Fully remote roles</dd></div>
+          <div><dt>Looking for</dt><dd>Remote social media and VA roles</dd></div>
         </dl>
         <ol class="journey" id="journey" aria-label="Career journey">
           <li><b>2021 · Healthcare CSR</b><span>HIPAA-compliant support at Teleperformance</span></li>
@@ -732,7 +756,6 @@ a.c-v:hover{color:var(--berry)}
 
   <section class="sec exp" id="experience" aria-labelledby="exp-h">
     <div class="wrap">
-      <p class="eyebrow" style="color:var(--matcha-ink)">Experience</p>
       <h2 id="exp-h">Five roles, two promotions, one receipt</h2>
       <div class="exp-grid">
         <div class="printer" id="printer">
@@ -802,10 +825,9 @@ a.c-v:hover{color:var(--berry)}
   </div>
 
   <section class="sec" id="va" aria-labelledby="va-h">
-    <div class="wrap">
-      <p class="eyebrow">Executive VA training</p>
-      <h2 id="va-h">Seven things she can take off your plate</h2>
-      <p class="lede">From a month-long Executive Virtual Assistant training, practiced hands-on in the tools below.</p>
+    <div class="va-track" id="va-track"><div class="wrap va-pin" id="va-pin">
+      <h2 id="va-h">Admin work I can take over</h2>
+      <p class="lede">Seven areas from a month-long Executive Virtual Assistant training, each practiced in the tools shown.</p>
 
       <div class="planner">
         <div class="p-tabs" role="tablist" aria-label="VA skills">
@@ -818,21 +840,91 @@ a.c-v:hover{color:var(--berry)}
           <button class="p-tab" role="tab" type="button" aria-selected="false" aria-controls="p-page" tabindex="-1" data-i="6"><span class="k">07</span>Online courses</button>
         </div>
         <div class="p-page" id="p-page" role="tabpanel" aria-live="polite">
-          <p class="p-num" id="p-num">01 of 07</p>
           <h3 id="p-title">Email management</h3>
-          <p class="p-desc" id="p-desc">Regular inbox sweeps and pre-drafted replies, keeping every account at inbox zero.</p>
+          <p class="p-desc" id="p-desc">Regular inbox sweeps and pre-drafted replies, with inbox zero as the goal.</p>
           <p class="p-tools-label">Tools</p>
           <div class="p-tools" id="p-tools"><span>Gmail</span><span>Microsoft Outlook</span></div>
-          <p class="p-note" id="p-note">Inbox zero, every day. Written at 65 wpm.</p>
+          <p class="p-note" id="p-note">Trained in the inbox-zero method. Typed at 65 wpm.</p>
         </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="sec work" id="samples" aria-labelledby="samples-h">
+    <div class="wrap">
+      <h2 id="samples-h">Work samples</h2>
+      <p class="lede">Practice pieces, so you can see how I work. The customers, brands and numbers are made up. The cafe photos were made with AI in Google Flow.</p>
+
+      <div class="desk">
+        <a class="piece" href="samples/escalation.html" aria-label="Work sample: A double charge, calmed. An angry message, the reply, the ticket notes and the coaching note after it.">
+          <div class="win" aria-hidden="true"><div class="win-wall"><div class="win-walls"><i></i><i></i><i></i><i></i></div><div class="win-hole"><div class="win-view"></div><div class="win-shade"></div></div></div><div class="win-sill"></div></div>
+        </a>
+        <a class="piece" href="samples/inbox-triage.html" aria-label="Work sample: Twelve emails, three decisions. Every email sorted, with four drafted replies and a morning brief.">
+          <div class="win butter" aria-hidden="true"><div class="win-wall"><div class="win-walls"><i></i><i></i><i></i><i></i></div><div class="win-hole"><div class="win-view"></div><div class="win-shade"></div></div></div><div class="win-sill"></div></div>
+        </a>
+        <a class="piece" href="samples/content-calendar.html" aria-label="Work sample: A month of cafe posts. A February calendar, a 12-photo feed, three finished posts and a five-slide carousel.">
+          <div class="win pink" aria-hidden="true"><div class="win-wall"><div class="win-walls"><i></i><i></i><i></i><i></i></div><div class="win-hole"><div class="win-view"></div><div class="win-shade"></div></div></div><div class="win-sill"></div></div>
+        </a>
+        <a class="piece" href="samples/community-report.html" aria-label="Work sample: Comments and a report. Seven comments handled, then one page on what February taught us.">
+          <div class="win milk" aria-hidden="true"><div class="win-wall"><div class="win-walls"><i></i><i></i><i></i><i></i></div><div class="win-hole"><div class="win-view"></div><div class="win-shade"></div></div></div><div class="win-sill"></div></div>
+        </a>
+      </div>
+
+      <div class="reels" id="reels">
+        <div class="reels-copy">
+          <div>
+            <h3 class="group">Three reels for the matcha cafe</h3>
+            <p class="lede">Footage made with AI in Google Flow, then cut with text and sound.</p>
+          </div>
+          <div class="reel-notes" aria-live="polite">
+            <article class="reel-note on">
+              <p class="job">Teaches</p>
+              <h4>How we whisk one cup</h4>
+              <p>A lumpy cup, fixed in 18 seconds. The last line asks people to save it.</p>
+              <a class="btn btn-shots" href="samples/reel-storyboard.html#reel-1"><svg class="clap" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2.5" fill="currentColor"/><g class="clap-top"><rect x="3" y="4.6" width="18" height="4.4" rx="1.4" fill="currentColor"/><path d="M7.5 4.6 5.7 9M12.7 4.6 10.9 9M17.9 4.6 16.1 9" stroke="var(--berry)" stroke-width="1.8"/></g></svg>See the shot list</a>
+            </article>
+            <article class="reel-note">
+              <p class="job">Sells</p>
+              <h4>Two cups, one tray</h4>
+              <p>A Valentine set for people who forgot to book. It ends on the offer and the date.</p>
+              <a class="btn btn-shots" href="samples/reel-storyboard.html#reel-2"><svg class="clap" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2.5" fill="currentColor"/><g class="clap-top"><rect x="3" y="4.6" width="18" height="4.4" rx="1.4" fill="currentColor"/><path d="M7.5 4.6 5.7 9M12.7 4.6 10.9 9M17.9 4.6 16.1 9" stroke="var(--berry)" stroke-width="1.8"/></g></svg>See the shot list</a>
+            </article>
+            <article class="reel-note">
+              <p class="job">Shows the people</p>
+              <h4>6 AM behind the bar</h4>
+              <p>The hour before opening, from the first lamp to the open door.</p>
+              <a class="btn btn-shots" href="samples/reel-storyboard.html#reel-3"><svg class="clap" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2.5" fill="currentColor"/><g class="clap-top"><rect x="3" y="4.6" width="18" height="4.4" rx="1.4" fill="currentColor"/><path d="M7.5 4.6 5.7 9M12.7 4.6 10.9 9M17.9 4.6 16.1 9" stroke="var(--berry)" stroke-width="1.8"/></g></svg>See the shot list</a>
+            </article>
+          </div>
+        </div>
+        <div class="reel-stage" id="reel-stage">
+          <div class="reel on">
+            <video src="samples/photos/mori-reel.mp4" poster="samples/photos/reel-cover.webp" width="720" height="1280" muted loop playsinline preload="none" aria-label="Reel: How we whisk one cup"></video>
+            <img class="cover" src="samples/photos/reel-whisk.webp" alt="" loading="lazy" style="object-position:60% 50%">
+            <button class="reel-pick" type="button" aria-label="Play the reel: How we whisk one cup"><span>How we whisk one cup</span></button>
+            <div class="reel-ui"><button class="r-play" type="button" aria-label="Play"><span class="pp"><i></i><i></i></span></button><span class="reel-bar" aria-hidden="true"><i></i></span><button class="r-snd" type="button" aria-label="Turn sound on"><svg class="snd-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 10l4 4M20 10l-4 4"/></svg><svg class="snd-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg></button></div>
+          </div>
+          <div class="reel">
+            <video src="samples/photos/tray-reel.mp4" poster="samples/photos/tray-cover.webp" width="720" height="1280" muted loop playsinline preload="none" aria-label="Reel: Two cups, one tray"></video>
+            <img class="cover" src="samples/photos/tray-3.webp" alt="" loading="lazy" style="object-position:62% 50%">
+            <button class="reel-pick" type="button" aria-label="Play the reel: Two cups, one tray"><span>Two cups, one tray</span></button>
+            <div class="reel-ui"><button class="r-play" type="button" aria-label="Play"><span class="pp"><i></i><i></i></span></button><span class="reel-bar" aria-hidden="true"><i></i></span><button class="r-snd" type="button" aria-label="Turn sound on"><svg class="snd-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 10l4 4M20 10l-4 4"/></svg><svg class="snd-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg></button></div>
+          </div>
+          <div class="reel">
+            <video src="samples/photos/six-reel.mp4" poster="samples/photos/six-cover.webp" width="720" height="1280" muted loop playsinline preload="none" aria-label="Reel: 6 AM behind the bar"></video>
+            <img class="cover" src="samples/photos/six-1.webp" alt="" loading="lazy" style="object-position:74% 50%">
+            <button class="reel-pick" type="button" aria-label="Play the reel: 6 AM behind the bar"><span>6 AM behind the bar</span></button>
+            <div class="reel-ui"><button class="r-play" type="button" aria-label="Play"><span class="pp"><i></i><i></i></span></button><span class="reel-bar" aria-hidden="true"><i></i></span><button class="r-snd" type="button" aria-label="Turn sound on"><svg class="snd-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 10l4 4M20 10l-4 4"/></svg><svg class="snd-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg></button></div>
+          </div>
+        </div>
+        <div class="reel-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="skills" aria-labelledby="skills-h" style="padding-top:0">
     <div class="wrap">
-      <p class="eyebrow">Skills</p>
-      <h2 id="skills-h">What five years on the floor leaves you with</h2>
+      <h2 id="skills-h">Skills from five years on the floor</h2>
       <dl class="skills-list">
         <div class="skill-row"><dt>Leadership and coaching</dt><dd><span>Team mentorship</span><span>Performance coaching</span><span>Real-time floor support</span><span>Agent nesting and onboarding</span></dd></div>
         <div class="skill-row"><dt>Customer experience</dt><dd><span>Escalation management</span><span>De-escalation</span><span>Customer retention</span><span>Advanced problem-solving</span></dd></div>
@@ -847,10 +939,21 @@ a.c-v:hover{color:var(--berry)}
 
   <section class="sec more" aria-label="Education and outside work">
     <div class="wrap more-grid">
-      <article class="card">
-        <p class="eyebrow">Education</p>
-        <h3>Bachelor of Science in Marketing Management</h3>
-        <p class="meta">Mary the Queen College of Quezon City · Graduated 2023</p>
+      <article class="card edu">
+        <div>
+          <p class="eyebrow">Education</p>
+          <h3>Bachelor of Science in Marketing Management</h3>
+          <p class="meta">Mary the Queen College of Quezon City · Graduated&nbsp;2023</p>
+        </div>
+        <svg class="cap" viewBox="0 0 180 150" aria-hidden="true">
+          <path fill="#43303A" d="M46 66v36c0 11 20 20 44 20s44-9 44-20V66L90 86z"/>
+          <path fill="#B3305A" d="M46 91v8c0 11 20 20 44 20s44-9 44-20v-8c0 11-20 20-44 20s-44-9-44-20z"/>
+          <path fill="#2B1D24" stroke="#2B1D24" stroke-width="6" stroke-linejoin="round" d="M90 20 168 54 90 88 12 54z"/>
+          <path fill="none" stroke="#5E4A54" stroke-width="1.5" stroke-linejoin="round" d="M90 27 152 54 90 81 28 54z"/>
+          <path fill="none" stroke="#E9BE55" stroke-width="3.5" stroke-linecap="round" d="M90 54 154 62"/>
+          <g class="tassel"><path fill="none" stroke="#E9BE55" stroke-width="3.5" d="M154 62v34"/><path fill="#E9BE55" d="M149 99h10l4 31c-5 3-13 3-18 0z"/><rect x="147.500" y="93" width="13" height="8" rx="3" fill="#B3305A"/></g>
+          <ellipse cx="90" cy="54" rx="6" ry="3.500" fill="#E9BE55"/>
+        </svg>
       </article>
       <article class="card">
         <p class="eyebrow">Off the clock</p>
@@ -874,9 +977,8 @@ a.c-v:hover{color:var(--berry)}
   <div class="wrap">
     <div class="contact-grid">
       <div>
-        <p class="eyebrow"><svg aria-hidden="true"><use href="#i-ticket"/></svg>Contact</p>
         <h2 id="contact-h">Got a queue that needs calming?</h2>
-        <p class="lede">Open a ticket with Ehra. She replies to email first and is ready to start a fully remote role with her own setup.</p>
+        <p class="lede">Open a ticket with me. Email is the fastest way to reach me, and my home setup is ready for a fully remote role.</p>
       </div>
       <div class="new-ticket">
         <div class="nt-head"><b>New ticket</b><span>#0001 · Hiring</span></div>
@@ -890,8 +992,8 @@ a.c-v:hover{color:var(--berry)}
             <div><span class="c-k">Location</span><span class="c-v">Quezon City, Philippines</span></div>
           </div>
           <div class="nt-actions">
-            <a class="btn btn-go mag roll" href="mailto:ehramicacabasag10@gmail.com?subject=Remote%20role%20for%20Ehra"><svg aria-hidden="true"><use href="#i-mail"/></svg><span class="rw"><span>Send email</span><span aria-hidden="true">Send email</span></span></a>
-            <a class="btn btn-quiet mag roll" href="Ehramica_Cabasag_Resume.pdf" target="_blank" rel="noopener"><span class="rw"><span>Resume</span><span aria-hidden="true">Resume</span></span></a>
+            <a class="btn btn-go" href="mailto:ehramicacabasag10@gmail.com?subject=Remote%20role%20for%20Ehra"><svg aria-hidden="true"><use href="#i-mail"/></svg>Send email</a>
+            <a class="btn btn-quiet" href="Ehramica_Cabasag_Resume.pdf" target="_blank" rel="noopener">Resume</a>
           </div>
         </div>
       </div>
@@ -899,8 +1001,7 @@ a.c-v:hover{color:var(--berry)}
     <div class="foot">
       <div><span>© 2026 Ehramica</span><span style="margin-inline:10px;opacity:.45">·</span><span>Escalation mentor and executive virtual assistant</span></div>
       <span class="to-top-wrap">
-        <span class="tt-chev" aria-hidden="true"><svg viewBox="0 0 64 20"><polyline points="4,17 32,4 60,17"/></svg><svg viewBox="0 0 64 20"><polyline points="4,17 32,4 60,17"/></svg></span>
-        <button class="btn to-top mag roll" id="to-top" type="button"><span class="rw"><span>Back to top</span><span aria-hidden="true">Back to top</span></span></button>
+        <button class="btn to-top" id="to-top" type="button">Back to top</button>
       </span>
     </div>
     <span class="sr" id="copy-live" aria-live="polite"></span>
@@ -937,58 +1038,13 @@ a.c-v:hover{color:var(--berry)}
     <path d="M16.5 29l2.4 33" stroke="rgba(255,255,255,.72)" stroke-width="2.4" stroke-linecap="round"/>
   </svg>
 </button>
-<div class="cur-dot" id="cur-dot" aria-hidden="true"></div><div class="cur-ring" id="cur-ring" aria-hidden="true"></div>
 <script>
 (function () {
   'use strict';
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s) { return document.querySelector(s); };
 
-  /* Intro curtain (plays on every load / refresh; skipped for ?shot or reduced motion) */
-  var pre = $('#pre');
-  var skipPre = reduced || /[?&]shot\b/.test(location.search);
-  var preBusy = false;
-  function playPre(delay) {
-    if (!pre || skipPre) { document.documentElement.classList.add('no-pre'); return; }
-    pre.classList.remove('done', 'enter');
-    var inn = pre.querySelector('.pre-in');
-    if (inn) { var clone = inn.cloneNode(true); inn.parentNode.replaceChild(clone, inn); }
-    setTimeout(function () {
-      pre.classList.add('done');
-      preBusy = false;
-    }, delay);
-  }
-  if (skipPre) document.documentElement.classList.add('no-pre');
-  else playPre(2350);
-
-  /* Back to top: closes curtain, jumps to top, replays EMC intro, splits open */
-  var toTop = $('#to-top');
-  if (toTop) {
-    toTop.addEventListener('click', function () {
-      if (skipPre || !pre) { window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); return; }
-      if (preBusy) return;
-      preBusy = true;
-      pre.classList.remove('done');
-      pre.classList.add('enter');
-      setTimeout(function () {
-        window.scrollTo(0, 0);
-        playPre(2200);
-      }, 560);
-    });
-  }
-
-  /* Magnetic pull on primary CTAs */
-  if (!reduced && matchMedia('(hover:hover)').matches) {
-    [].forEach.call(document.querySelectorAll('.mag, .btn-go, .nav-cta'), function (b) {
-      b.addEventListener('pointermove', function (e) {
-        var r = b.getBoundingClientRect();
-        var x = (e.clientX - r.left - r.width / 2) * 0.16;
-        var y = (e.clientY - r.top - r.height / 2) * 0.22;
-        b.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
-      });
-      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
-    });
-  }
+  $('#to-top').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
 
   /* Nav: hairline on scroll, active link, mobile menu */
   var nav = $('#nav'), links = [].slice.call(document.querySelectorAll('.nav-links a'));
@@ -1001,7 +1057,7 @@ a.c-v:hover{color:var(--berry)}
   });
   links.forEach(function (a) { a.addEventListener('click', function () { navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = 'Menu'; }); });
 
-  var wm = $('#wm'), scrollBar = $('#scroll-bar'), rolesWrap = $('.roles'), roleItems = [].slice.call(document.querySelectorAll('.role'));
+  var wm = $('#wm'), rolesWrap = $('.roles'), roleItems = [].slice.call(document.querySelectorAll('.role'));
   var pourCup = $('#pour-cup'), pcFill = $('#pc-fill'), pcPct = $('#pc-pct');
   var plxBands = [].slice.call(document.querySelectorAll('.plx-band'));
   /* Scroll parallax layers (GPU translate3d depth separation) */
@@ -1020,7 +1076,6 @@ a.c-v:hover{color:var(--berry)}
     var y = scrollY;
     var maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     var scrollP = Math.max(0, Math.min(1, y / maxScroll));
-    if (scrollBar) scrollBar.style.transform = 'scaleX(' + scrollP.toFixed(4) + ')';
     /* Pour scroll: floating iced-milk cup fills + wave dividers sway */
     if (pourCup) {
       pourCup.classList.toggle('show', y > 180);
@@ -1124,10 +1179,11 @@ a.c-v:hover{color:var(--berry)}
   var ticket = $('#ticket'), tId = $('#t-id'), tCat = $('#t-cat'), tStatus = $('#t-status'),
       mCust = $('#m-cust'), mEhra = $('#m-ehra'), custText = $('#cust-text'), ehraText = $('#ehra-text'),
       custAv = $('#cust-av'), moodLabel = $('#mood-label'), meter = ticket.querySelector('.meter i'), pauseBtn = $('#t-pause');
-  var MOODS = [['Upset', .14], ['Listening', .45], ['Calm', .74], ['Happy', .96]];
+  var MOODS = [['Upset', .14, 'M12 25 Q18 20 24 25'], ['Listening', .45, 'M12.5 23.5 Q18 23.5 23.5 23.5'], ['Calm', .74, 'M12.5 22 Q18 26 23.5 22'], ['Happy', .96, 'M12 21.5 Q18 28 24 21.5']];
+  var mouth = ticket.querySelector('.mouth'); // set as an attribute: Safari ignores the CSS d property
   var paused = false, visible = true, timer = null, step = null, ti = 0;
 
-  function setMood(m) { ticket.dataset.mood = m; moodLabel.textContent = MOODS[m][0]; meter.style.transform = 'scaleX(' + MOODS[m][1] + ')'; }
+  function setMood(m) { ticket.dataset.mood = m; moodLabel.textContent = MOODS[m][0]; meter.style.transform = 'scaleX(' + MOODS[m][1] + ')'; mouth.setAttribute('d', MOODS[m][2]); }
   function wait(ms, fn) { step = fn; timer = setTimeout(function () { timer = null; step = null; fn(); }, ms); }
   function hold(fn, ms) { if (paused || !visible) { step = fn; return; } wait(ms, fn); }
 
@@ -1182,106 +1238,238 @@ a.c-v:hover{color:var(--berry)}
   }
   if (reduced) { showFinal(TICKETS[0]); pauseBtn.hidden = true; } else play();
 
-  /* Numbers stagger in + count up + cute 7s repeating wave */
-  var numCards = [].slice.call(document.querySelectorAll('.num'));
-  var counts = [].slice.call(document.querySelectorAll('.count'));
-  var numSec = $('.numbers'), numsVisible = false;
-  function runCount(el) {
-    var to = +el.dataset.to, t0 = performance.now();
-    (function f(now) {
-      var q = Math.min(1, (now - t0) / 850);
-      el.textContent = Math.round(to * (1 - Math.pow(1 - q, 3)));
-      if (q < 1) requestAnimationFrame(f);
-    })(t0);
-  }
-  function waveStats() {
-    numCards.forEach(function (card, idx) {
-      setTimeout(function () {
-        card.classList.remove('wave');
-        void card.offsetWidth;
-        card.classList.add('wave');
-        var c = card.querySelector('.count');
-        if (c) runCount(c);
-      }, idx * 120);
+  /* Reels: one plays at a time, muted, only while on screen */
+  var stage = $('#reel-stage'), reels = [].slice.call(stage.children), notes = [].slice.call(document.querySelectorAll('.reel-note')),
+      dots = [].slice.call(document.querySelectorAll('.reel-dots i')), swipe = matchMedia('(max-width:1020px)');
+  var saver = navigator.connection && navigator.connection.saveData;
+  var cur = 0, inView = false, wantPlay = !reduced && !saver, sound = false;
+  function sync() {
+    reels.forEach(function (el, i) {
+      var v = el.querySelector('video');
+      v.muted = !sound;
+      if (i === cur && inView && wantPlay && !root.classList.contains('peeking')) {
+        var p = v.play();
+        if (p) p.catch(function (e) { if (e.name === 'NotAllowedError') { wantPlay = false; } });
+      } else v.pause();
     });
+    stage.classList.toggle('sound', sound);
   }
-  if (!reduced && 'IntersectionObserver' in window) {
-    var nio = new IntersectionObserver(function (es) {
-      numsVisible = es[0].isIntersecting;
-      if (!numsVisible) return;
-      if (!numCards[0].classList.contains('in')) {
-        numCards.forEach(function (n, idx) {
-          setTimeout(function () { n.classList.add('in'); }, idx * 75);
-        });
-        waveStats();
-      }
-    }, { threshold: .25 });
-    if (numSec) nio.observe(numSec);
-    setInterval(function () { if (numsVisible) waveStats(); }, 7000);
-  } else {
-    numCards.forEach(function (n) { n.classList.add('in'); });
+  function pick(i) {
+    if (i === cur) return;
+    reels[i].querySelector('video').currentTime = 0;
+    cur = i;
+    [reels, notes, dots].forEach(function (set) { set.forEach(function (el, j) { el.classList.toggle('on', j === i); }); });
+    sync();
   }
-
-  /* BrewedOps: cards-spotlight-border pointer tracking on .card and .spec */
-  document.addEventListener('pointermove', function (e) {
-    var t = e.target.closest('.card, .spec');
-    if (!t) return;
-    var r = t.getBoundingClientRect();
-    t.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    t.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  reels.forEach(function (el, i) {
+    var v = el.querySelector('video'), play = el.querySelector('.r-play'), snd = el.querySelector('.r-snd'), bar = el.querySelector('.reel-bar i');
+    el.querySelector('.reel-pick').addEventListener('click', function () {
+      wantPlay = true;
+      pick(i);
+      if (swipe.matches) stage.scrollTo({ left: el.offsetLeft - (stage.clientWidth - el.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
+      play.focus({ preventScroll: true });
+    });
+    function toggle() { wantPlay = v.paused; sync(); }
+    play.addEventListener('click', toggle);
+    v.addEventListener('click', toggle);
+    snd.addEventListener('click', function () {
+      sound = !sound;
+      reels.forEach(function (r) { r.querySelector('.r-snd').setAttribute('aria-label', sound ? 'Turn sound off' : 'Turn sound on'); });
+      if (sound) wantPlay = true;
+      sync();
+    });
+    function state() { el.classList.toggle('playing', !v.paused); play.setAttribute('aria-label', v.paused ? 'Play' : 'Pause'); }
+    v.addEventListener('play', state);
+    v.addEventListener('pause', state);
+    v.addEventListener('timeupdate', function () { if (v.duration) bar.style.transform = 'scaleX(' + (v.currentTime / v.duration).toFixed(3) + ')'; });
+  });
+  var settle;
+  stage.addEventListener('scroll', function () {
+    if (!swipe.matches) return;
+    clearTimeout(settle);
+    settle = setTimeout(function () {
+      var mid = stage.scrollLeft + stage.clientWidth / 2, best = 0, near = 1e9;
+      reels.forEach(function (el, i) { var d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (d < near) { near = d; best = i; } });
+      pick(best);
+    }, 90);
   }, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { inView = e[0].isIntersecting; sync(); }, { threshold: .35 }).observe(stage);
+  else inView = true;
 
-  /* 5. Capability strip cursor glow & proximity underline */
-  var capline = $('#capline');
-  if (capline && !reduced) {
-    var capItems = [].slice.call(capline.querySelectorAll('li'));
-    capline.addEventListener('pointermove', function (e) {
-      var cr = capline.getBoundingClientRect();
-      capline.style.setProperty('--gx', (e.clientX - cr.left) + 'px');
-      var best = -1, bestD = 9999;
-      capItems.forEach(function (li, i) {
-        var lr = li.getBoundingClientRect();
-        var d = Math.abs(e.clientX - (lr.left + lr.width / 2));
-        var p = Math.max(0, 1 - d / 160);
-        li.style.setProperty('--p', p.toFixed(3));
-        if (d < bestD) { bestD = d; best = i; }
-      });
-      capItems.forEach(function (li, i) { li.classList.toggle('near', i === best && bestD < 140); });
-    });
-    capline.addEventListener('pointerleave', function () {
-      capline.style.setProperty('--gx', '-400px');
-      capItems.forEach(function (li) { li.style.setProperty('--p', '0'); li.classList.remove('near'); });
+  /* 9. Cute matcha header buddy: blinks + eyes follow cursor */
+  /* 8b. Sample windows: the four pages load behind the glass, then a click zooms the same live page to full screen */
+  var root = document.documentElement, mainEl = $('main'), nav = $('#nav'), busy = false, dive = [], wins = [];
+  /* at rest the opening frames the title and the waves below it; the page reports where they are */
+  function place(w) {
+    var vw = w.view.clientWidth, vh = w.view.clientHeight, b = w.title;
+    w.f.style.width = innerWidth + 'px';
+    /* a window taller than the screen shape needs a taller page to fill it */
+    w.f.style.height = Math.max(innerHeight, Math.ceil(vh * innerWidth / vw)) + 'px';
+    w.depth = w.sides[0].offsetWidth;
+    if (!b) return;
+    /* never narrower than the page, and the waves stand on the lower edge */
+    var k = Math.max(vw / root.clientWidth, Math.min(vw * .86 / (b.r - b.l), vh * .84 / (b.w - b.t)));
+    w.f.style.transform = 'translate(' + (vw / 2 - k * (b.l + b.r) / 2) + 'px,' + Math.max(vh - k * b.w, vh * .09 - k * b.t) + 'px) scale(' + k + ')';
+  }
+  function tell(w, what) { w.f.contentWindow.postMessage({ peek: what }, '*'); }
+  addEventListener('message', function (e) {
+    var w = e.data && e.data.title && wins.filter(function (w) { return w.f.contentWindow === e.source; })[0];
+    if (!w || (busy && w.a.classList.contains('on'))) return;
+    w.title = e.data.title;
+    place(w);
+    w.f.classList.add('in');
+    w.framed();
+  });
+  /* scroll changes how much of the top and bottom wall you see, as if you walk past the window */
+  function drift() {
+    if (busy || reduced) return;
+    /* read everything first, then write, so the browser lays out once */
+    var seen = wins.map(function (w) { return w.a.getBoundingClientRect(); });
+    wins.forEach(function (w, i) {
+      var g = seen[i];
+      if (g.bottom < -100 || g.top > innerHeight + 100) return;
+      var y = .75 * Math.max(-1, Math.min(1, 2 * (g.top + g.height / 2) / innerHeight - 1));
+      var tilt = Math.atan(y);
+      w.sides[0].style.transform = 'skewY(' + tilt + 'rad)';
+      w.sides[1].style.transform = 'skewY(' + -tilt + 'rad)';
+      w.sides[2].style.transform = 'scaleY(' + (1 + y / 1.05) + ')';
+      w.sides[3].style.transform = 'scaleY(' + (1 - y / .95) + ')';
+      w.hole.style.transform = 'translateY(' + y * w.depth + 'px)';
     });
   }
-
-  /* 7a. Hero headline letter color shift near pointer (zero movement) */
-  var heroH = $('#hero-h');
-  if (heroH && !reduced && matchMedia('(hover:hover)').matches) {
-    function splitNode(node) {
-      [].slice.call(node.childNodes).forEach(function (ch) {
-        if (ch.nodeType === 3) {
-          var frag = document.createDocumentFragment();
-          ch.textContent.split('').forEach(function (char) {
-            if (char === ' ') { frag.appendChild(document.createTextNode(' ')); return; }
-            var sp = document.createElement('span'); sp.className = 'hc'; sp.textContent = char; frag.appendChild(sp);
-          });
-          node.replaceChild(frag, ch);
-        } else if (ch.nodeType === 1) splitNode(ch);
+  var drifting = 0;
+  addEventListener('scroll', function () { if (!drifting) drifting = requestAnimationFrame(function () { drifting = 0; drift(); }); }, { passive: true });
+  function later(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  function reset() {
+    dive.forEach(function (d) { d.cancel(); });
+    dive = []; busy = false;
+    root.classList.remove('peeking');
+    sync();
+    document.body.style.paddingRight = '';
+    document.querySelectorAll('.away').forEach(function (el) { el.classList.remove('away'); });
+    wins.forEach(function (w) { w.a.classList.remove('on'); if (w.f.src) tell(w, 'close'); });
+  }
+  /* the browser draws the page at its final size when the motion begins; it stays still for this long, so no frame is lost */
+  var still = 200;
+  function dress(w) {
+    var W = innerWidth, H = innerHeight;
+    document.body.style.paddingRight = (W - root.clientWidth) + 'px';
+    w.a.classList.add('on');
+    root.classList.add('peeking');
+    sync(); /* the reel must not play during the zoom */
+    /* leave out what is off the screen: less to draw at the large size */
+    document.querySelectorAll('main > *, .piece, #reels').forEach(function (el) {
+      var b = el.getBoundingClientRect();
+      el.classList.toggle('away', b.bottom < 0 || b.top > H);
+    });
+    var g = w.view.getBoundingClientRect(), m = mainEl.getBoundingClientRect();
+    /* the window grows until its opening covers the whole screen, also on a tall phone; a little more hides the edges */
+    var S = Math.max(W / g.width, H / g.height) * 1.01;
+    /* the one point that stays still, so that the opening ends centred on the screen */
+    var fx = (g.left * S - (W - g.width * S) / 2) / (S - 1), fy = (g.top * S - (H - g.height * S) / 2) / (S - 1);
+    mainEl.style.transformOrigin = (fx - m.left) + 'px ' + (fy - m.top) + 'px';
+    var rest = new DOMMatrix(w.f.style.transform), grow = [], page = [];
+    for (var i = 0; i <= 60; i++) {
+      var q = i / 60, e = q * q * q * (q * (q * 6 - 15) + 10);
+      /* each moment enlarges by the same factor, so the speed looks even from start to end */
+      var s = Math.pow(S, e), l = fx + (g.left - fx) * s, t = fy + (g.top - fy) * s;
+      /* the page always fits the visible part of the opening: it grows with the window up to full size, then stays while the frame passes */
+      var x = Math.max(0, l), y = Math.max(0, t), k = (Math.min(W, l + g.width * s) - x) / W / s;
+      var mix = function (a, b) { return a + (b - a) * e; };
+      grow.push({ transform: 'scale(' + s + ')' });
+      page.push({ transform: 'translate(' + mix(rest.e, (x - l) / s) + 'px,' + mix(rest.f, (y - t) / s) + 'px) scale(' + mix(rest.a, k) + ')' });
+    }
+    var move = { delay: still, duration: 1000, fill: 'both' };
+    dive = [
+      mainEl.animate(grow, move),
+      w.f.animate(page, move),
+      nav.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'both' })
+    ];
+  }
+  /* timers, because animation events stop in a hidden tab */
+  function zoom(w) { dress(w); tell(w, 'open'); return later(still + 1040); }
+  /* the same zoom backwards: the page shrinks into its window */
+  function zoomOut(w, from) {
+    reset();
+    busy = true;
+    dress(w);
+    dive.forEach(function (d) { d.finish(); d.reverse(); });
+    dive.pop().cancel();
+    dive.push(nav.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 700, fill: 'both' }));
+    tell(w, 'open');
+    setTimeout(function () { tell(w, 'close'); }, 300);
+    root.classList.remove('returning');
+    /* start where the reader left the page, then glide to its top; file:// does not allow this */
+    try {
+      w.f.contentWindow.scrollTo({ top: from, behavior: 'instant' });
+      setTimeout(function () { w.f.contentWindow.scrollTo({ top: 0, behavior: 'smooth' }); }, 150);
+    } catch (e) {}
+    return later(1040).then(reset);
+  }
+  /* each sample page leaves its name and scroll position when the reader leaves it */
+  function cameFrom() {
+    try {
+      var v = sessionStorage.peekFrom, y = +sessionStorage.peekScroll || 0;
+      /* the browser can restore the wrong place, because the planner gets its height from the script */
+      var at = sessionStorage.peekTo === v ? sessionStorage.peekY : null;
+      sessionStorage.removeItem('peekFrom');
+      var w = v && wins.filter(function (w) { return w.a.href.split('/').pop() === v; })[0];
+      return w && !reduced ? { w: w, y: y, at: at } : null;
+    } catch (e) { return null; }
+  }
+  document.querySelectorAll('.piece').forEach(function (a) {
+    var w = { a: a, view: a.querySelector('.win-view'), hole: a.querySelector('.win-hole'), sides: a.querySelectorAll('.win-walls i'), f: document.createElement('iframe') };
+    w.f.tabIndex = -1; w.f.inert = true;
+    if (innerWidth === root.clientWidth) w.f.scrolling = 'no'; /* phones: no scroll bar in the window */
+    w.view.appendChild(w.f);
+    w.ready = new Promise(function (ok) { w.framed = ok; });
+    wins.push(w);
+    place(w);
+    /* a mouse that rests on a window: prepare the zoom now, so it starts at once on click */
+    var rest = 0;
+    a.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse' || reduced || rest) return;
+      rest = setTimeout(function () { root.classList.add('warm'); }, 120);
+    });
+    a.addEventListener('pointerleave', function () { clearTimeout(rest); rest = 0; root.classList.remove('warm'); });
+    a.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || reduced) return;
+      e.preventDefault();
+      if (busy) return;
+      busy = true;
+      var at = a.getBoundingClientRect().top; /* where the window is on the screen, for the way back */
+      /* a slow page must not hold the click for more than a moment */
+      Promise.race([w.ready, later(1500)])
+        .then(function () { return zoom(w); })
+        .then(function () { try { sessionStorage.peekTo = a.href.split('/').pop(); sessionStorage.peekY = at; } catch (e) {} location.href = a.href; });
+    });
+  });
+  drift();
+  /* the landing page comes first, then the four pages behind the glass */
+  function fill() { wins.forEach(function (w) { if (!w.f.src) w.f.src = w.a.href; }); }
+  if (document.readyState === 'complete') fill(); else addEventListener('load', fill);
+  addEventListener('resize', function () { if (!busy) { wins.forEach(place); drift(); } });
+  addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    var b = cameFrom();
+    if (b) zoomOut(b.w, b.y); else reset();
+  });
+  if (root.classList.contains('returning')) {
+    var back = cameFrom(), loaded = new Promise(function (ok) { addEventListener('load', function () { setTimeout(ok, 0); }); });
+    if (!back) root.classList.remove('returning');
+    else {
+      back.w.f.src = back.w.a.href;
+      Promise.race([Promise.all([back.w.ready, loaded]), later(2000)]).then(function () {
+        if (back.at) scrollTo({ top: scrollY + back.w.a.getBoundingClientRect().top - back.at, behavior: 'instant' });
+        var g = back.w.view.getBoundingClientRect();
+        if ((location.hash && !back.at) || g.bottom < 0 || g.top > innerHeight) back.w.a.scrollIntoView({ block: 'center', behavior: 'instant' });
+        zoomOut(back.w, back.y);
       });
     }
-    splitNode(heroH);
-    var hChars = [].slice.call(heroH.querySelectorAll('.hc'));
-    heroH.addEventListener('pointermove', function (e) {
-      hChars.forEach(function (c) {
-        var r = c.getBoundingClientRect();
-        var d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
-        c.style.setProperty('--h', Math.max(0, 1 - d / 110).toFixed(2));
-      });
-    });
-    heroH.addEventListener('pointerleave', function () {
-      hChars.forEach(function (c) { c.style.setProperty('--h', '0'); });
-    });
   }
+  addEventListener('pagereveal', function (e) { if (e.viewTransition) e.viewTransition.ready.catch(function () {}); if (e.viewTransition && root.classList.contains('returning')) e.viewTransition.skipTransition(); });
+  /* the zoom already shows the next page, so no second transition */
+  addEventListener('pageswap', function (e) { if (busy && e.viewTransition) e.viewTransition.skipTransition(); });
 
   /* 7b. Rotating scramble phrase: "I handle your ___" */
   var hw = $('#hw');
@@ -1305,25 +1493,6 @@ a.c-v:hover{color:var(--berry)}
     setTimeout(function () { scrambleNext(); setInterval(scrambleNext, 2400); }, 1100);
   }
 
-  /* 8. Girly custom cursor follower (berry dot + blush lagging ring with heart on hover) */
-  var curDot = $('#cur-dot'), curRing = $('#cur-ring');
-  if (curDot && curRing && !reduced && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    var cx = -100, cy = -100, rx = -100, ry = -100;
-    addEventListener('pointermove', function (e) {
-      cx = e.clientX; cy = e.clientY;
-      curDot.style.transform = 'translate(' + cx + 'px,' + cy + 'px) translate(-50%,-50%)';
-      var hov = !!e.target.closest('a,button,[role="tab"],.spec,.num,.card');
-      document.body.classList.toggle('cur-hov', hov);
-    }, { passive: true });
-    (function loop() {
-      rx += (cx - rx) * 0.16;
-      ry += (cy - ry) * 0.16;
-      curRing.style.transform = 'translate(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px) translate(-50%,-50%)';
-      requestAnimationFrame(loop);
-    })();
-  }
-
-  /* 9. Cute matcha header buddy: blinks + eyes follow cursor */
   var face = $('#logo-face');
   if (face && !reduced) {
     var pupils = [].slice.call(face.querySelectorAll('.l-pupil'));
@@ -1350,7 +1519,7 @@ a.c-v:hover{color:var(--berry)}
 
   /* Planner tabs: resume text only */
   var VA = [
-    ['Email management', 'Regular inbox sweeps and pre-drafted replies, keeping every account at inbox zero.', ['Gmail', 'Microsoft Outlook'], 'Inbox zero, every day. Written at 65 wpm.'],
+    ['Email management', 'Regular inbox sweeps and pre-drafted replies, with inbox zero as the goal.', ['Gmail', 'Microsoft Outlook'], 'Trained in the inbox-zero method. Typed at 65 wpm.'],
     ['Calendar management', 'Logging meetings, events, flights and hotels so your day-to-day stays organized and on time.', ['Google Calendar', 'Google Meet', 'Webex', 'Slack'], 'Meetings, flights and hotels, all in one calendar.'],
     ['Travel management', 'Researching and booking flights, hotels and car rentals, with a full itinerary built around them.', ['Google Drive', 'Google Calendar'], 'Flights, hotel, car, then the itinerary.'],
     ['Research management', 'Turning open questions, like provider lists, product comparisons and competitor profiles, into clear answers.', ['Airtable', 'Google Drive'], 'Open question in, clear answer out.'],
@@ -1359,26 +1528,135 @@ a.c-v:hover{color:var(--berry)}
     ['Online course creation', 'Taking a course from idea, through content build-out, to launch.', ['Trello', 'Canva', 'Google Drive'], 'Idea, build-out, launch.']
   ];
   var tabs = [].slice.call(document.querySelectorAll('.p-tab')), page = $('#p-page');
-  function show(i, focus) {
-    tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
-    if (focus) tabs[i].focus();
-    var v = VA[i];
-    page.classList.add('swap');
-    setTimeout(function () {
-      $('#p-num').textContent = ('0' + (i + 1)) + ' of 07';
-      $('#p-title').textContent = v[0]; $('#p-desc').textContent = v[1];
-      $('#p-tools').innerHTML = v[2].map(function (x) { return '<span>' + x + '</span>'; }).join('');
-      $('#p-note').textContent = v[3];
-      page.classList.remove('swap');
-    }, reduced ? 0 : 180);
+  var tabBox = $('.p-tabs'), pill = document.createElement('span'), at = 0, turn = 0;
+  pill.className = 'p-pill';
+  tabBox.prepend(pill);
+  function movePill() {
+    var t = tabs[at];
+    pill.style.width = t.offsetWidth + 'px'; pill.style.height = t.offsetHeight + 'px';
+    pill.style.transform = 'translate(' + t.offsetLeft + 'px,' + t.offsetTop + 'px)';
+    if (tabBox.scrollWidth > tabBox.clientWidth) tabBox.scrollTo({ left: t.offsetLeft - (tabBox.clientWidth - t.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
   }
+  function write(i) {
+    var v = VA[i];
+    $('#p-title').textContent = v[0]; $('#p-desc').textContent = v[1];
+    $('#p-tools').innerHTML = v[2].map(function (x) { return '<span>' + x + '</span>'; }).join('');
+    $('#p-note').textContent = v[3];
+  }
+  /* The old page leaves the way you scroll, then each line of the new one pops in from the other side */
+  function show(i) {
+    if (i === at) return;
+    var dir = i > at ? 1 : -1, my = ++turn;
+    at = i;
+    tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
+    movePill();
+    if (reduced) { write(i); return; }
+    var kids = [].slice.call(page.children), pop = 'cubic-bezier(.34,1.56,.64,1)';
+    kids.forEach(function (el) {
+      el.getAnimations().forEach(function (a) { a.cancel(); });
+      el.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 ' + -14 * dir + 'px' }], { duration: 110, easing: 'ease-in', fill: 'forwards' });
+    });
+    setTimeout(function () {
+      if (my !== turn) return;
+      write(i);
+      var order = dir > 0 ? kids : kids.slice().reverse();
+      kids.forEach(function (el) {
+        el.getAnimations().forEach(function (a) { a.cancel(); });
+        var note = el.id === 'p-note';
+        el.animate([{ opacity: 0, translate: '0 ' + (note ? -30 : 30 * dir) + 'px', scale: note ? 1.35 : .92, rotate: note ? '-14deg' : '0deg' }, { opacity: 1, offset: .45 }, { opacity: 1, translate: '0 0', scale: 1, rotate: '0deg' }],
+          { duration: 420, delay: note ? 190 : order.indexOf(el) * 35, easing: pop, fill: 'backwards' });
+      });
+      [].forEach.call($('#p-tools').children, function (chip, n) {
+        chip.animate([{ opacity: 0, scale: .4 }, { opacity: 1, scale: 1 }], { duration: 340, delay: 160 + n * 70, easing: pop, fill: 'backwards' });
+      });
+      tabs[i].firstElementChild.animate([{ scale: 1 }, { scale: 1.6 }, { scale: 1 }], { duration: 360, easing: 'ease-out' });
+    }, 110);
+  }
+
+  /* Scroll lock: the section sticks, and each stretch of scroll is one area (1 to 7 down, 7 to 1 up) */
+  var track = $('#va-track'), pin = $('#va-pin'), pinTop = 0, first = 0, gap = 0, locked = false, lastW = 0, sizeH = 0;
+  function stop(i) { return first + i * gap; }
+  /* layout offsets, not getBoundingClientRect: the window zoom scales the page while this runs */
+  function locate() {
+    var y = 0;
+    for (var el = track; el; el = el.offsetParent) y += el.offsetTop;
+    first = Math.round(y - pinTop);
+  }
+  function measure() {
+    page.style.minHeight = '';
+    var tall = 0;
+    VA.forEach(function (v, i) { write(i); tall = Math.max(tall, page.offsetHeight); });
+    write(at);
+    page.style.minHeight = tall + 'px';
+    var H = innerHeight, h = pin.offsetHeight, room = H - 72 - h;
+    locked = !reduced && $('.planner').offsetHeight + 80 <= H;
+    pin.classList.toggle('on', locked);
+    /* on a short screen the heading scrolls away first, so the whole planner stays in view */
+    var top = room >= 16 ? 72 + room / 2 : H - h - 16;
+    gap = Math.round(Math.max(260, H * .45));
+    pin.style.top = locked ? top + 'px' : '';
+    track.style.height = locked ? h + 6 * gap + 'px' : '';
+    pinTop = top;
+    locate();
+    lastW = innerWidth; sizeH = innerHeight;
+    movePill();
+  }
+  function near() { return Math.max(0, Math.min(6, Math.round((scrollY - first) / gap))); }
+  /* one area at a time, also after a fast swipe */
+  var stepping = false;
+  function follow() {
+    if (!locked || stepping || near() === at) return;
+    show(at + (near() > at ? 1 : -1));
+    stepping = true;
+    setTimeout(function () { stepping = false; follow(); }, 300);
+  }
+  function jump(i, how) { locate(); scrollTo({ top: stop(i), behavior: how || 'instant' }); }
+  function pickTab(i) { if (!locked) { show(i); return; } jump(i); show(i); }
+
+  var wheelAt = 0, stepAt = 0, prevY = scrollY;
+  addEventListener('wheel', function (e) {
+    if (!locked || e.ctrlKey || !e.deltaY || root.classList.contains('peeking')) return;
+    locate();
+    var now = performance.now(), quiet = now - wheelAt > 150, d = e.deltaY > 0 ? 1 : -1, y = scrollY;
+    var move = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1);
+    wheelAt = now;
+    if (y < first - 1 || y > stop(6) + 1) {
+      /* the scroll that would enter lands on the first or last area */
+      var enter = y < first ? d > 0 && y + move >= first : d < 0 && y + move <= stop(6);
+      if (enter) { e.preventDefault(); stepAt = now; jump(y < first ? 0 : 6); }
+      return;
+    }
+    /* one step for each scroll; a long trackpad glide moves on every 600 ms */
+    var ready = now - stepAt > (quiet ? 280 : 600), next = near() + d;
+    if (ready && (next < 0 || next > 6)) return;
+    e.preventDefault();
+    if (ready) { stepAt = now; jump(next); }
+  }, { passive: false });
+  addEventListener('scroll', function () {
+    if (root.classList.contains('peeking')) return;
+    locate();
+    var y = scrollY;
+    /* a wheel glide that is already moving must not run past the first or last area */
+    if (locked && performance.now() - wheelAt < 400) {
+      if (prevY < first - 1 && y > first + 1) { stepAt = performance.now(); jump(0); y = first; }
+      else if (prevY > stop(6) + 1 && y < stop(6) - 1) { stepAt = performance.now(); jump(6); y = stop(6); }
+    }
+    prevY = y;
+    follow();
+  }, { passive: true });
+  measure();
+  addEventListener('load', measure);
+  if (document.fonts) document.fonts.ready.then(measure);
+  /* a phone's address bar changes the height a little: ignore that */
+  addEventListener('resize', function () { if (innerWidth !== lastW || Math.abs(innerHeight - sizeH) > 130) measure(); });
+
   tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { show(i); });
+    t.addEventListener('click', function () { pickTab(i); });
     t.addEventListener('keydown', function (e) {
       var n = null;
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i + 1) % tabs.length;
       if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
-      if (n !== null) { e.preventDefault(); show(n, true); }
+      if (n !== null) { e.preventDefault(); pickTab(n); tabs[n].focus({ preventScroll: true }); }
     });
   });
 
