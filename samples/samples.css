@@ -21,13 +21,14 @@ a{color:var(--berry)}
 /* inside a window on the main page: only the title and the waves, the rest fades in with the zoom */
 .nav,.back,.notice,main{transition:opacity .45s var(--ease)}
 .framed .nav,.framed .back,.framed .notice,.framed main{opacity:.001;will-change:opacity} /* not 0: the browser draws them early, so they appear without a stall */
+@media (hover:none){.framed{scrollbar-width:none}} /* phones: no scroll bar in the window */
 .top{box-shadow:0 -100px 0 var(--milk)} /* fills the menu area while the menu is hidden in a window */
 .top .lede{transform-origin:50% 0;transition:transform .45s var(--ease)}
 .framed .top .lede{transform:scale(1.25)} /* readable at window size */
 .hills{margin-top:24px}
 .hills svg{display:block;width:100%;height:clamp(80px,11vw,150px);margin-bottom:-1px}
 .hills.out{margin-top:0}
-.top h1{margin-top:16px;font-size:clamp(38px,1.8rem + 2.8vw,64px);line-height:1.04;font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.025em;max-width:18ch;view-transition-name:sample-title}
+.top h1{margin-top:16px;font-size:clamp(38px,1.8rem + 2.8vw,64px);line-height:1.04;font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.025em;max-width:18ch}
 .top .lede{margin-top:16px;text-wrap:balance;max-width:min(24rem,78%);font-size:18px;color:var(--ink-2)}
 .notice{display:inline-block;margin-top:24px;padding:8px 14px;border-radius:10px;background:var(--butter);font-size:14px;font-weight:500}
 main{padding:48px 0 72px}
@@ -181,11 +182,7 @@ tbody th{font-weight:600}
   .row .do,details{grid-column:1}
 }
 
-/* The reel picked on the main page carries over to its player here */
-@view-transition{navigation:auto}
 .watch{scroll-margin-top:96px}
-.watch:target video{view-transition-name:reel}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 
 /* Shared with index.html: nav, buttons, tickets, footer */
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid transparent;font:500 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:color .16s var(--ease),border-color .16s var(--ease),background-color .16s var(--ease),transform .16s var(--ease)}
@@ -238,6 +235,7 @@ tbody th{font-weight:600}
 .slip .tk-body{display:block;margin:0;padding:12px 24px 24px}
 .slip p + p{margin-top:14px}
 .logo{color:var(--ink)}
+@media (pointer:coarse){.logo{position:relative}.logo::after{content:"";position:absolute;inset:-8px}}
 .end-band{background:var(--milk-2);padding:40px 0 0}
 .end-band h2{font-size:clamp(34px,1.6rem + 2vw,52px);line-height:1.08;letter-spacing:-.02em;max-width:16ch}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}

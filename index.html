@@ -95,7 +95,38 @@ h1,h2,h3{margin:0;font-weight:500}
 .hero-facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin:32px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink-2)}
 .hero-facts li{display:flex;align-items:center;gap:8px}
 .hero-facts svg{width:16px;height:16px;color:var(--berry)}
+/* Intro curtain: EHRA stroke-draw + ticket rule + split open every load. .pre-on: on screen, .pre-out: opening */
+.pre{position:fixed;inset:0;z-index:10000;display:none;place-items:center;pointer-events:none}
+.pre-half{position:absolute;left:0;right:0;height:50.5%;background:var(--milk);transition:transform .72s cubic-bezier(.77,0,.18,1)}
+.pre-half.ph-t{top:0}.pre-half.ph-b{bottom:0}
+.pre-out .pre .pre-half.ph-t{transform:translateY(-100%)}.pre-out .pre .pre-half.ph-b{transform:translateY(100%)}
+.pre-in{position:relative;display:grid;justify-items:center;gap:14px;transition:opacity .32s ease,transform .72s cubic-bezier(.77,0,.18,1)}
+.pre-out .pre .pre-in{opacity:0;transform:scale(.94)}
+.pre-mark{width:min(520px,80vw);height:auto;overflow:visible}
+.pre-mark text{font:500 154px/1 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-4px;fill:transparent;stroke:var(--ink);stroke-width:2;stroke-dasharray:820;stroke-dashoffset:820;animation:emcdraw 1.05s cubic-bezier(.65,0,.35,1) forwards,emcfill .45s ease forwards}
+.pre-mark .pe{animation-delay:.05s,1.0s}
+.pre-mark .pm{stroke:var(--berry);animation-name:emcdraw,emcfillb;animation-delay:.18s,1.12s}
+.pre-mark .pr{animation-delay:.3s,1.22s}
+.pre-mark .pc{animation-delay:.42s,1.32s}
+@keyframes emcdraw{to{stroke-dashoffset:0}}
+@keyframes emcfill{to{fill:var(--ink);stroke-width:0}}
+@keyframes emcfillb{to{fill:var(--berry);stroke-width:0}}
+.pre-rule{display:block;width:min(280px,56vw);height:0;border-top:2px dashed var(--berry);transform:scaleX(0);animation:emcrule .65s var(--ease) 1.35s forwards}
+@keyframes emcrule{to{transform:scaleX(1)}}
+.pre-name,.pre-role{margin:0;text-transform:uppercase;opacity:0;animation:emctrack .75s var(--ease) forwards}
+.pre-name{font:600 clamp(.82rem,.65rem + .5vw,1rem)/1 var(--sans);color:var(--ink);animation-delay:1.5s}
+.pre-role{font:500 .72rem/1 var(--mono);color:var(--matcha-ink);animation-delay:1.68s}
+@keyframes emctrack{from{opacity:0;letter-spacing:.7em}to{opacity:1;letter-spacing:.26em}}
+.pre-on .pre{display:grid}
+.pre-close .pre-in{display:none}
+.pre-close .pre-half{animation:pre-shut .55s cubic-bezier(.77,0,.18,1) backwards}
+.pre-close .ph-t{--from:-100%}.pre-close .ph-b{--from:100%}
+@keyframes pre-shut{from{transform:translateY(var(--from))}}
+.wait .pre *{animation-play-state:paused!important}
+
 .enter{opacity:0;transform:translateY(10px);animation:rise .5s var(--ease) forwards;animation-delay:calc(var(--d,0) * 60ms)}
+.wait .enter,.pre-on:not(.pre-out) .enter{animation-play-state:paused}
+.pre-close .enter{animation:none} /* so the hero text rises again */
 @keyframes rise{to{opacity:1;transform:none}}
 
 /* Scroll parallax layers: taller, balanced 5-layer strawberry-milk & matcha horizon vista */
@@ -124,7 +155,8 @@ h2,h3{text-wrap:balance}
 .photo-tag{position:absolute;right:0;top:16px;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,253,250,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 20px -12px rgba(43,29,36,.25);font:500 13px/1 var(--sans);color:var(--ink)}
 .photo-tag i{width:8px;height:8px;border-radius:50%;background:var(--matcha-ink)}
 
-.ticket{position:absolute;left:-14px;bottom:-12px;width:min(336px,78%);background:transparent;border-radius:18px;filter:drop-shadow(0 1px 2px rgba(43,29,36,.06)) drop-shadow(0 20px 36px rgba(80,30,50,.22));isolation:isolate}
+/* the ticket hides the lower edge of the portrait, so it is placed from the same side as the portrait */
+.ticket{position:absolute;right:90px;bottom:-12px;width:min(336px,78%);background:transparent;border-radius:18px;filter:drop-shadow(0 1px 2px rgba(43,29,36,.06)) drop-shadow(0 20px 36px rgba(80,30,50,.22));isolation:isolate}
 .t-head{display:flex;align-items:center;gap:8px;padding:12px 14px 8px 18px;background:var(--paper);border-radius:18px 18px 0 0}
 .t-lower{background:var(--paper);border-radius:0 0 18px 18px}
 .t-id{font:500 13px/1 var(--mono);color:var(--ink-3)}
@@ -203,6 +235,11 @@ h2,h3{text-wrap:balance}
 .logo-face .l-pupil{transition:transform .12s linear}
 .logo-face .l-cheek{transition:opacity .25s ease,transform .25s ease}
 .logo:hover .logo-face .l-cheek{opacity:1!important}
+.logo-face .l-cheek{transform-box:fill-box;transform-origin:center}
+.logo-face.giggle{animation:giggle .7s ease}
+.logo-face.giggle .l-eye{transform:scaleY(.18)}
+.logo-face.giggle .l-cheek{opacity:1!important;transform:scale(1.4)}
+@keyframes giggle{15%,55%{transform:rotate(-11deg) scale(1.12)}35%,75%{transform:rotate(11deg) scale(1.12)}}
 
 /* Multi-layer parallax horizon dividers at every color change (unclipped top, true hero-speed parallax, solid skirts) */
 .plx-band{position:relative;height:clamp(120px,13vw,180px);margin-top:-1px;margin-bottom:-1px;overflow:visible;clip-path:inset(-160px 0 0 0);pointer-events:none;z-index:2}
@@ -226,13 +263,23 @@ h2,h3{text-wrap:balance}
 
 .pour-cup{position:fixed;right:20px;bottom:20px;z-index:70;display:grid;place-items:center;padding:6px;border:0;background:transparent;cursor:pointer;opacity:0;transform:translateY(14px) scale(.92);pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease)}
 .pour-cup.show{opacity:1;transform:none;pointer-events:auto}
-.pour-cup:hover{transform:translateY(-3px) scale(1.06)}
+@media (hover:hover){.pour-cup:hover{transform:translateY(-3px) scale(1.06)}.pour-cup:hover .pc-pct{opacity:1;transform:none}}
 .pour-cup:active{transform:scale(.96)}
 .pour-cup svg{width:46px;height:66px;filter:drop-shadow(0 10px 20px rgba(43,29,36,.18))}
 .pour-cup .pc-wave{animation:pcWave 2.4s linear infinite}
 @keyframes pcWave{from{transform:translateX(0)}to{transform:translateX(-40px)}}
 .pour-cup .pc-pct{position:absolute;bottom:100%;right:2px;margin-bottom:4px;padding:3px 7px;border-radius:999px;background:rgba(255,253,250,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);font:500 11px/1 var(--mono);color:var(--ink);opacity:0;transform:translateY(4px);transition:opacity .2s ease,transform .2s ease;pointer-events:none}
-.pour-cup:hover .pc-pct{opacity:1;transform:none}
+.pour-cup .pc-face{opacity:0;transition:opacity .3s var(--ease)}
+.pour-cup.full .pc-face,.pour-cup.awake .pc-face{opacity:1}
+.pour-cup svg{transform-origin:50% 100%}
+.pc-face circle{transform-box:fill-box;transform-origin:center;transition:transform .15s var(--ease)}
+.pour-cup.squint .pc-face circle:nth-child(-n+2){transform:scaleY(.2)}
+.pour-cup.squint .pc-face circle:nth-child(n+3){transform:scale(1.4)}
+.pc-say{position:absolute;right:calc(100% + 4px);top:28%;padding:8px 12px;border-radius:14px 14px 4px 14px;background:var(--paper);box-shadow:0 8px 20px -10px rgba(43,29,36,.4);font:500 14px/1 var(--sans);color:var(--berry);white-space:nowrap;opacity:0;transform:translateX(8px) scale(.7);transform-origin:100% 100%;transition:opacity .2s var(--ease),transform .35s cubic-bezier(.34,1.8,.5,1);pointer-events:none}
+.pc-say.on{opacity:1;transform:none}
+.pour-cup.cheer svg{animation:cheer .9s var(--ease)}
+@keyframes cheer{15%{transform:translateY(-8px) rotate(-9deg)}35%{transform:rotate(8deg)}55%{transform:translateY(-4px) rotate(-6deg)}75%{transform:rotate(4deg)}}
+.pop-heart{position:fixed;z-index:80;width:16px;height:16px;margin:-8px 0 0 -8px;fill:var(--berry);pointer-events:none;opacity:0}
 @media (max-width:640px){.pour-cup{right:12px;bottom:12px}.pour-cup svg{width:38px;height:54px}}
 
 /* Numbers */
@@ -243,6 +290,11 @@ h2,h3{text-wrap:balance}
 .num b{font:500 40px/1 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .num b small{margin-left:5px;font:500 18px/1 var(--serif);color:var(--ink-2);letter-spacing:0}
 .num > span{font-size:15px;line-height:1.45;color:var(--ink-2)}
+.num b{justify-self:start;transform-origin:0 60%}
+.num.wave b{animation:numPop .68s cubic-bezier(.34,1.56,.64,1)}
+.num:nth-child(even).wave b{animation-name:numPopGreen}
+@keyframes numPop{40%{transform:translateY(-6px) scale(1.12);color:var(--berry)}75%{transform:scale(.97)}}
+@keyframes numPopGreen{40%{transform:translateY(-6px) scale(1.12);color:var(--matcha-ink)}75%{transform:scale(.97)}}
 
 /* BrewedOps: scroll-text-ink on opening summary paragraph */
 .ink-text .w{color:rgba(43,29,36,.22);transition:color .28s var(--ease)}
@@ -431,15 +483,23 @@ h2,h3{text-wrap:balance}
 /* no glass: only the shadow that the frame drops onto the page behind it */
 .win-shade{position:absolute;inset:0;pointer-events:none;transition:opacity .4s var(--ease);box-shadow:inset 0 44px 40px -26px rgba(var(--shade),.55),inset 34px 0 38px -26px rgba(var(--shade),.42),inset -18px 0 26px -20px rgba(var(--shade),.3),inset 0 0 0 1px rgba(var(--shade),.3)}
 .win-sill{position:absolute;left:-12px;right:-12px;bottom:-16px;height:20px;border-radius:4px 4px 7px 7px;background:linear-gradient(color-mix(in srgb,var(--f) 60%,#fff) 0 8px,color-mix(in srgb,var(--f) 86%,rgb(var(--shade))) 8.5px);box-shadow:0 14px 18px -10px rgba(80,30,50,.42)}
-.returning{background:var(--milk)}
-.returning,.peeking{scroll-behavior:auto} /* else the browser glides to the old position during the zoom */
-.returning body{visibility:hidden}
+.peeking{scroll-behavior:auto}
 .peeking,.peeking body{overflow:hidden;overflow-anchor:none} /* anchoring would scroll the enlarged page */
 .warm main,.peeking main{will-change:transform} /* one drawing for the whole zoom, else the browser redraws the page at each size and drops frames */
 .peeking main{pointer-events:none}
 .peeking .work,.peeking .piece.on,.peeking .piece.on .win-hole,.peeking .piece.on .win-view{position:relative;z-index:5}
 .peeking .piece.on .win-shade{opacity:0}
 .peeking .pour-cup,.away{visibility:hidden}
+/* open: the page from the window is the whole screen, and the rest is hidden from the keyboard too */
+.opened body,.opened .reel-note.on,.opened .reel.on .reel-ui{visibility:hidden}
+.opened main,.opened .win-hole{transform:none!important;will-change:auto!important}
+.opened .piece.on iframe{position:fixed;inset:0;z-index:99;width:100%!important;height:100%!important;transform:none!important;opacity:1;visibility:visible;pointer-events:auto;transition:none}
+.shots{position:fixed;inset:0;z-index:99;width:100%;height:100%;border:0;background:var(--milk);visibility:hidden}
+.shots.on{visibility:visible}
+
+/* phones: larger tap areas without a larger look, and no zoom on fast taps */
+.pour-cup{touch-action:manipulation}
+@media (pointer:coarse){.t-pause,.logo{position:relative}.t-pause::after,.logo::after{content:"";position:absolute;inset:-8px}a.c-v{padding-block:12px;margin-block:-12px}}
 
 /* Button hover: the drink pours up inside, the button hops, the icon plays along. samples.css has the same block */
 .btn{--pour:var(--berry);--spring:cubic-bezier(.34,2.2,.5,1);position:relative;isolation:isolate;overflow:hidden;transition:color .2s var(--ease),border-color .2s var(--ease),transform .16s var(--ease),translate .45s var(--spring),rotate .45s var(--spring),opacity .45s var(--ease)}
@@ -456,10 +516,6 @@ h2,h3{text-wrap:balance}
 }
 @keyframes icon-wiggle{25%{transform:rotate(-16deg) scale(1.15)}50%{transform:rotate(13deg) scale(1.15)}75%{transform:rotate(-7deg)}}
 @media (prefers-reduced-motion:reduce){.btn:hover,.copy:hover,.t-pause:hover,.reel-ui button:hover,.menu-btn:hover{translate:none;rotate:none;scale:none}.btn:hover svg{animation:none!important}}
-
-/* The playing reel carries over to its own page (browsers without support just load it) */
-@view-transition{navigation:auto}
-.reel.on{view-transition-name:reel}
 
 /* Education and outside work */
 .more{padding-top:0}
@@ -514,6 +570,7 @@ a.c-v:hover{color:var(--berry)}
   .hero-grid,.about-grid,.exp-grid,.contact-grid{grid-template-columns:1fr}
   .hero-grid{min-height:0}
   .scene{max-width:560px;padding-left:48px}
+  .ticket{left:48px;width:auto}
   .printer{position:static;max-width:440px}
   .planner{grid-template-columns:1fr}
   .p-tabs{flex-direction:row;overflow-x:auto;scrollbar-width:none}
@@ -576,7 +633,6 @@ a.c-v:hover{color:var(--berry)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  @view-transition{navigation:none}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .enter,.reveal{opacity:1;transform:none}
   .ink-text .w{color:var(--ink)}
@@ -585,21 +641,47 @@ a.c-v:hover{color:var(--berry)}
 }
 </style>
 <script>
-/* coming back from a sample page: hold the first paint until the page is zoomed into its window */
-try {
-  var peekNav = performance.getEntriesByType('navigation')[0];
-  if (sessionStorage.peekFrom && (location.hash === '#samples' || (peekNav && peekNav.type === 'back_forward')) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.documentElement.classList.add('returning');
-    /* this page sets the scroll position itself, else the browser moves it again during the zoom */
-    history.scrollRestoration = 'manual';
-    addEventListener('pagehide', function () { history.scrollRestoration = 'auto'; });
-    setTimeout(function () { document.documentElement.classList.remove('returning'); }, 2500);
-  } else sessionStorage.removeItem('peekFrom');
-} catch (e) {}
+/* Safari starts CSS animations before it shows a refreshed page: hold the intro and the entrance until the first paint */
+(function (root) {
+  var intro = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go() {
+    if (!root.classList.contains('wait')) return;
+    root.classList.remove('wait');
+    if (intro) openIntro();
+  }
+  function openIntro() {
+    setTimeout(function () { root.classList.add('pre-out'); }, 2350);
+    setTimeout(function () { root.classList.remove('pre-on', 'pre-out'); }, 3150);
+  }
+  /* "Back to top": the curtain closes, the page jumps to the top behind it, then the intro plays again */
+  window.replayIntro = function () {
+    if (root.classList.contains('pre-on')) return;
+    root.classList.add('pre-on', 'pre-close');
+    setTimeout(function () {
+      scrollTo({ top: 0, behavior: 'instant' });
+      root.classList.remove('pre-close');
+      openIntro();
+    }, 570);
+  };
+  root.classList.add('wait');
+  if (intro) root.classList.add('pre-on');
+  try { new PerformanceObserver(function (l) { if (l.getEntriesByName('first-contentful-paint').length) go(); }).observe({ type: 'paint', buffered: true }); } catch (e) {}
+  addEventListener('load', function () { setTimeout(go, 2500); });
+})(document.documentElement);
 </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
+<div class="pre" id="pre" role="status" aria-label="Loading Ehramica's portfolio">
+  <i class="pre-half ph-t" aria-hidden="true"></i><i class="pre-half ph-b" aria-hidden="true"></i>
+  <div class="pre-in" aria-hidden="true">
+    <svg class="pre-mark" viewBox="0 0 560 190"><text class="pe" x="112" y="152" text-anchor="middle">E</text><text class="pm" x="224" y="152" text-anchor="middle">H</text><text class="pr" x="336" y="152" text-anchor="middle">R</text><text class="pc" x="448" y="152" text-anchor="middle">A</text></svg>
+    <i class="pre-rule"></i>
+    <p class="pre-name">Ehramica</p>
+    <p class="pre-role">Escalation mentor · Executive VA</p>
+  </div>
+</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -710,10 +792,10 @@ try {
 
   <section class="numbers" aria-label="Track record">
     <div class="wrap num-row">
-      <div class="num"><b>5<small>yrs</small></b><span>In BPO customer support</span></div>
-      <div class="num"><b>2</b><span>Promotions at Afni, to SME then mentor</span></div>
-      <div class="num"><b>65<small>wpm</small></b><span>Typing speed</span></div>
-      <div class="num"><b>2</b><span>Industries, telco and healthcare</span></div>
+      <div class="num"><b><span class="count">5</span><small>yrs</small></b><span>In BPO customer support</span></div>
+      <div class="num"><b><span class="count">2</span></b><span>Promotions at Afni, to SME then mentor</span></div>
+      <div class="num"><b><span class="count">65</span><small>wpm</small></b><span>Typing speed</span></div>
+      <div class="num"><b><span class="count">2</span></b><span>Industries, telco and healthcare</span></div>
     </div>
   </section>
 
@@ -1009,8 +1091,8 @@ try {
   <p class="wordmark" aria-hidden="true"><span id="wm">ehra</span></p>
 </footer>
 
-<button class="pour-cup" id="pour-cup" type="button" aria-label="Scroll progress cup, click to return to top">
-  <span class="pc-pct" id="pc-pct">0%</span>
+<button class="pour-cup" id="pour-cup" type="button" aria-label="Milk tea cup, click to play">
+  <span class="pc-pct" id="pc-pct">0%</span><span class="pc-say" id="pc-say" aria-hidden="true"></span>
   <svg viewBox="0 0 56 80" fill="none" aria-hidden="true">
     <defs>
       <clipPath id="cupClip"><path d="M12 22h32l-3.6 46a7 7 0 0 1-7 6.4H22.6a7 7 0 0 1-7-6.4L12 22z"/></clipPath>
@@ -1036,6 +1118,7 @@ try {
     <path d="M12 22h32l-3.6 46a7 7 0 0 1-7 6.4H22.6a7 7 0 0 1-7-6.4L12 22z" stroke="rgba(43,29,36,.16)" stroke-width="1"/>
     <ellipse cx="28" cy="22" rx="16.2" ry="3.2" fill="rgba(255,255,255,.45)" stroke="rgba(255,255,255,.92)" stroke-width="1.4"/>
     <path d="M16.5 29l2.4 33" stroke="rgba(255,255,255,.72)" stroke-width="2.4" stroke-linecap="round"/>
+    <g class="pc-face"><circle cx="22.5" cy="47" r="2" fill="#2B1D24"/><circle cx="33.5" cy="47" r="2" fill="#2B1D24"/><circle cx="18.8" cy="52" r="2.4" fill="#F28CA6"/><circle cx="37.2" cy="52" r="2.4" fill="#F28CA6"/><path d="M24.5 51q3.5 4 7 0" stroke="#2B1D24" stroke-width="1.8" stroke-linecap="round"/></g>
   </svg>
 </button>
 <script>
@@ -1044,7 +1127,7 @@ try {
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s) { return document.querySelector(s); };
 
-  $('#to-top').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
+  $('#to-top').addEventListener('click', function () { if (reduced) scrollTo(0, 0); else replayIntro(); });
 
   /* Nav: hairline on scroll, active link, mobile menu */
   var nav = $('#nav'), links = [].slice.call(document.querySelectorAll('.nav-links a'));
@@ -1063,7 +1146,42 @@ try {
   /* Scroll parallax layers (GPU translate3d depth separation) */
   var plxOrbs = [].slice.call(document.querySelectorAll('[data-plx]'));
   var plxPhoto = $('.hero .photo'), plxTicket = $('#ticket'), plxNote = $('#p-note'), isDesk = matchMedia('(min-width:761px)');
-  if (pourCup) pourCup.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
+  /* each click on the cup plays the next trick: a sip, a flip, then a tickle */
+  var cupLevel = 0, trickAt = 0, sayTimer = 0, cupMoves = [], pcSay = $('#pc-say');
+  function playCup() {
+    var body = pourCup.querySelector('svg'), trick = trickAt++ % 3, low = cupLevel < .35;
+    cupMoves.forEach(function (m) { m.cancel(); });
+    cupMoves = [];
+    pourCup.classList.remove('cheer');
+    pourCup.classList.add('awake');
+    pourCup.classList.toggle('squint', trick !== 1);
+    pcSay.textContent = [low ? 'Refill, please!' : 'Sluuurp!', 'Wheee!', 'Hehe, that tickles!'][trick];
+    pcSay.classList.add('on');
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(function () { pcSay.classList.remove('on'); pourCup.classList.remove('squint'); }, 1500);
+    if (reduced) return;
+    if (trick === 0) {
+      /* the drink goes down (or up, when there is little left), then returns to the scroll level */
+      var y = 'translate(0,' + (54 - cupLevel * 54) + 'px)', far = 'translate(0,' + (low ? 0 : 54) + 'px)';
+      cupMoves = [
+        pcFill.animate([{ transform: y }, { transform: far, offset: .5 }, { transform: far, offset: .65 }, { transform: y }], { duration: 1500, easing: 'ease-in-out' }),
+        body.animate([{ transform: 'none' }, { transform: 'scale(.88,1.08)', offset: .2 }, { transform: 'scale(.92,1.04) rotate(-4deg)', offset: .5 }, { transform: 'scale(1.14,.9)', offset: .7 }, { transform: 'none' }], { duration: 1500, easing: 'ease-in-out' })
+      ];
+    } else if (trick === 1) {
+      cupMoves = [body.animate([
+        { transform: 'none' },
+        { transform: 'translateY(7px) scale(1.18,.78)', offset: .16 },
+        { transform: 'translateY(-64px) rotate(180deg) scale(.95,1.08)', offset: .48 },
+        { transform: 'translateY(0) rotate(360deg) scale(1)', offset: .74 },
+        { transform: 'translateY(6px) rotate(360deg) scale(1.16,.82)', offset: .84 },
+        { transform: 'rotate(360deg)' }
+      ].map(function (k) { k.transformOrigin = '50% 50%'; return k; }) /* spins around its middle, so it stays on the screen */, { duration: 1050, easing: 'ease-in-out' })];
+    } else {
+      cupMoves = [body.animate([0, -12, 11, -10, 9, -6, 4, 0].map(function (d) { return { transform: 'rotate(' + d + 'deg)' }; }), { duration: 900 })];
+      popHearts(pourCup, 3);
+    }
+  }
+  if (pourCup) pourCup.addEventListener('click', playCup);
   /* BrewedOps: scroll-text-ink word wrap */
   var inkP = $('#ink-p'), inkWords = [];
   if (inkP && !reduced) {
@@ -1072,15 +1190,45 @@ try {
     inkWords = [].slice.call(inkP.querySelectorAll('.w'));
   }
 
+  var cheered = false;
+  function popHearts(from, n) {
+    if (reduced) return;
+    var b = from.getBoundingClientRect();
+    for (var i = 0; i < n; i++) (function (i) {
+      var box = document.createElement('div'), x = (i - (n - 1) / 2) * 20;
+      box.innerHTML = '<svg class="pop-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg>';
+      var h = box.firstChild;
+      h.style.left = b.left + b.width / 2 + 'px'; h.style.top = b.top + 'px';
+      if (i % 2) h.style.fill = '#F28CA6';
+      document.body.appendChild(h);
+      h.animate([
+        { transform: 'translate(0,8px) scale(.3)', opacity: 0 },
+        { transform: 'translate(' + x * .6 + 'px,-16px) scale(1.15)', opacity: 1, offset: .3 },
+        { opacity: 1, offset: .85 },
+        { transform: 'translate(' + x + 'px,-58px) rotate(' + x * .8 + 'deg) scale(.8)', opacity: 0 }
+      ], { duration: 1200, delay: i * 130, easing: 'cubic-bezier(.22,1,.36,1)' });
+      setTimeout(function () { h.remove(); }, 1300 + i * 130);
+    })(i);
+  }
+
   function onScroll() {
     var y = scrollY;
     var maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     var scrollP = Math.max(0, Math.min(1, y / maxScroll));
     /* Pour scroll: floating iced-milk cup fills + wave dividers sway */
+    cupLevel = scrollP;
     if (pourCup) {
       pourCup.classList.toggle('show', y > 180);
       if (pcFill) pcFill.setAttribute('transform', 'translate(0,' + (54 - scrollP * 54).toFixed(1) + ')');
       if (pcPct) pcPct.textContent = Math.round(scrollP * 100) + '%';
+      /* a full cup smiles; the first time it also wiggles and lets hearts go */
+      var full = scrollP > .99;
+      pourCup.classList.toggle('full', full);
+      if (full && !cheered && !reduced && !document.documentElement.matches('.pre-on,.peeking')) {
+        cheered = true;
+        pourCup.classList.add('cheer');
+        popHearts(pourCup, 3);
+      }
     }
     /* Parallax horizon dividers: exact hero-speed depth glide (scaled down cleanly on mobile) */
     if (plxBands.length && !reduced) {
@@ -1311,14 +1459,25 @@ try {
     var k = Math.max(vw / root.clientWidth, Math.min(vw * .86 / (b.r - b.l), vh * .84 / (b.w - b.t)));
     w.f.style.transform = 'translate(' + (vw / 2 - k * (b.l + b.r) / 2) + 'px,' + Math.max(vh - k * b.w, vh * .09 - k * b.t) + 'px) scale(' + k + ')';
   }
-  function tell(w, what) { w.f.contentWindow.postMessage({ peek: what }, '*'); }
+  function tell(w, what, at) { w.f.contentWindow.postMessage({ peek: what, at: at }, '*'); }
   addEventListener('message', function (e) {
-    var w = e.data && e.data.title && wins.filter(function (w) { return w.f.contentWindow === e.source; })[0];
-    if (!w || (busy && w.a.classList.contains('on'))) return;
+    var w = e.data && wins.concat(shots).filter(function (w) { return w.f.contentWindow === e.source; })[0];
+    if (!w) return;
+    /* a link in the open page that goes to a part of this page */
+    if ('leave' in e.data) {
+      if (!shown || shown.w !== w || turning || leaving) return;
+      leaving = true; leaveTo = e.data.leave;
+      history.back();
+      return;
+    }
+    if (!e.data.title) return;
+    w.framed();
+    if (shown && shown.w === w) tell(w, 'open', shown.at); /* the page came later than the click */
+    if (w === shots) return;
+    w.f.classList.add('in');
+    if (busy && w.a.classList.contains('on')) return;
     w.title = e.data.title;
     place(w);
-    w.f.classList.add('in');
-    w.framed();
   });
   /* scroll changes how much of the top and bottom wall you see, as if you walk past the window */
   function drift() {
@@ -1343,7 +1502,7 @@ try {
   function reset() {
     dive.forEach(function (d) { d.cancel(); });
     dive = []; busy = false;
-    root.classList.remove('peeking');
+    root.classList.remove('peeking', 'opened');
     sync();
     document.body.style.paddingRight = '';
     document.querySelectorAll('.away').forEach(function (el) { el.classList.remove('away'); });
@@ -1389,7 +1548,7 @@ try {
   /* timers, because animation events stop in a hidden tab */
   function zoom(w) { dress(w); tell(w, 'open'); return later(still + 1040); }
   /* the same zoom backwards: the page shrinks into its window */
-  function zoomOut(w, from) {
+  function zoomOut(w) {
     reset();
     busy = true;
     dress(w);
@@ -1398,29 +1557,102 @@ try {
     dive.push(nav.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 700, fill: 'both' }));
     tell(w, 'open');
     setTimeout(function () { tell(w, 'close'); }, 300);
-    root.classList.remove('returning');
-    /* start where the reader left the page, then glide to its top; file:// does not allow this */
-    try {
-      w.f.contentWindow.scrollTo({ top: from, behavior: 'instant' });
-      setTimeout(function () { w.f.contentWindow.scrollTo({ top: 0, behavior: 'smooth' }); }, 150);
-    } catch (e) {}
     return later(1040).then(reset);
   }
-  /* each sample page leaves its name and scroll position when the reader leaves it */
-  function cameFrom() {
-    try {
-      var v = sessionStorage.peekFrom, y = +sessionStorage.peekScroll || 0;
-      /* the browser can restore the wrong place, because the planner gets its height from the script */
-      var at = sessionStorage.peekTo === v ? sessionStorage.peekY : null;
-      sessionStorage.removeItem('peekFrom');
-      var w = v && wins.filter(function (w) { return w.a.href.split('/').pop() === v; })[0];
-      return w && !reduced ? { w: w, y: y, at: at } : null;
-    } catch (e) { return null; }
+  /* The sample pages open in place. The history entry holds which one is open, so the browser's back button closes it */
+  var shown = null, turning = false, leaving = false, leaveTo = '';
+  var shots = { f: document.createElement('iframe') };
+  shots.f.className = 'shots'; shots.f.title = 'Shot lists for the three reels'; shots.f.inert = true;
+  shots.ready = new Promise(function (ok) { shots.framed = ok; });
+  document.body.appendChild(shots.f);
+  if ((history.state || {}).sample) history.replaceState(null, ''); /* a refresh starts on the main page */
+  function ask(e) {
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (busy || turning) return;
+    /* the main page does not move behind the sample, so the browser must not restore an older position on the way back */
+    history.scrollRestoration = 'manual';
+    history.pushState({ sample: e.currentTarget.getAttribute('href') }, '');
+    history.scrollRestoration = 'auto';
+    catchUp();
+  }
+  /* bring the screen in line with the history entry, one move at a time */
+  function catchUp() {
+    var want = (history.state || {}).sample || '';
+    if (turning || want === (shown ? shown.key : '')) return;
+    turning = true;
+    (shown ? shut() : bring(want)).then(function () { turning = false; catchUp(); });
+  }
+  addEventListener('popstate', catchUp);
+  function bring(key) {
+    var w = wins.filter(function (w) { return w.a.getAttribute('href') === key; })[0] || shots;
+    shown = { key: key, w: w, at: key.split('#')[1] };
+    busy = true;
+    if (!w.f.src) fill();
+    var on = (w.view || $('.reel.on')).getBoundingClientRect();
+    if (on.bottom < 0 || on.top > innerHeight) (w.a || $('.reel.on')).scrollIntoView({ block: 'center', behavior: 'instant' }); /* forward button from another place */
+    /* a slow page must not hold the click for more than a moment */
+    return Promise.race([w.ready, later(1500)]).then(function () {
+      if (w === shots) return slide(false);
+      if (!reduced) return zoom(w);
+      w.a.classList.add('on'); root.classList.add('peeking'); tell(w, 'open');
+    }).then(function () {
+      /* same picture, now without any scaling: sharp and ready to use */
+      root.classList.add('opened');
+      dive.forEach(function (d) { d.cancel(); });
+      dive = [];
+      if (w.a) w.a.firstElementChild.removeAttribute('aria-hidden');
+      w.f.inert = false; w.f.tabIndex = 0;
+      w.f.focus({ preventScroll: true });
+    });
+  }
+  function shut() {
+    var w = shown.w, to = leaveTo, key = shown.key;
+    shown = null; leaving = false; leaveTo = '';
+    w.f.inert = true; w.f.tabIndex = -1;
+    if (w.a) w.a.firstElementChild.setAttribute('aria-hidden', 'true');
+    var move;
+    if (w === shots) move = slide(true);
+    else {
+      reset();
+      wins.forEach(place); /* the screen can have a new size */
+      var g = w.view.getBoundingClientRect();
+      if (g.bottom < 0 || g.top > innerHeight) w.a.scrollIntoView({ block: 'center', behavior: 'instant' });
+      move = reduced ? Promise.resolve() : zoomOut(w);
+    }
+    return move.then(function () {
+      history.scrollRestoration = 'auto';
+      document.querySelector('a[href="' + key + '"]').focus({ preventScroll: true });
+      if (to === '#top') scrollTo({ top: 0 });
+      else if (to && to !== '#samples') document.querySelector(to).scrollIntoView();
+    });
+  }
+  /* the shot lists grow out of the reel on the screen, and shrink back into it */
+  function slide(out) {
+    if (out) root.classList.remove('opened');
+    else {
+      document.body.style.paddingRight = (innerWidth - root.clientWidth) + 'px';
+      root.classList.add('peeking');
+      sync();
+      tell(shots, 'open', shown.at);
+    }
+    shots.f.classList.add('on');
+    var g = $('.reel.on').getBoundingClientRect(), small = 'inset(' + g.top + 'px ' + (innerWidth - g.right) + 'px ' + (innerHeight - g.bottom) + 'px ' + g.left + 'px round 24px)';
+    if (!reduced) dive = [shots.f.animate([
+      { clipPath: small, opacity: 0 },
+      { opacity: 1, offset: .2 },
+      { clipPath: 'inset(0px 0px 0px 0px round 0px)', opacity: 1 }
+    ], { duration: 650, easing: 'cubic-bezier(.65,0,.35,1)', direction: out ? 'reverse' : 'normal', fill: 'both' })];
+    return later(reduced ? 0 : 670).then(function () {
+      if (!out) return;
+      shots.f.classList.remove('on');
+      tell(shots, 'close');
+      reset();
+    });
   }
   document.querySelectorAll('.piece').forEach(function (a) {
     var w = { a: a, view: a.querySelector('.win-view'), hole: a.querySelector('.win-hole'), sides: a.querySelectorAll('.win-walls i'), f: document.createElement('iframe') };
-    w.f.tabIndex = -1; w.f.inert = true;
-    if (innerWidth === root.clientWidth) w.f.scrolling = 'no'; /* phones: no scroll bar in the window */
+    w.f.tabIndex = -1; w.f.inert = true; w.f.title = a.getAttribute('aria-label');
     w.view.appendChild(w.f);
     w.ready = new Promise(function (ok) { w.framed = ok; });
     wins.push(w);
@@ -1432,45 +1664,14 @@ try {
       rest = setTimeout(function () { root.classList.add('warm'); }, 120);
     });
     a.addEventListener('pointerleave', function () { clearTimeout(rest); rest = 0; root.classList.remove('warm'); });
-    a.addEventListener('click', function (e) {
-      if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || reduced) return;
-      e.preventDefault();
-      if (busy) return;
-      busy = true;
-      var at = a.getBoundingClientRect().top; /* where the window is on the screen, for the way back */
-      /* a slow page must not hold the click for more than a moment */
-      Promise.race([w.ready, later(1500)])
-        .then(function () { return zoom(w); })
-        .then(function () { try { sessionStorage.peekTo = a.href.split('/').pop(); sessionStorage.peekY = at; } catch (e) {} location.href = a.href; });
-    });
+    a.addEventListener('click', ask);
   });
+  document.querySelectorAll('.btn-shots').forEach(function (a) { a.addEventListener('click', ask); });
   drift();
   /* the landing page comes first, then the four pages behind the glass */
-  function fill() { wins.forEach(function (w) { if (!w.f.src) w.f.src = w.a.href; }); }
+  function fill() { wins.forEach(function (w) { if (!w.f.src) w.f.src = w.a.href; }); if (!shots.f.src) shots.f.src = 'samples/reel-storyboard.html'; }
   if (document.readyState === 'complete') fill(); else addEventListener('load', fill);
   addEventListener('resize', function () { if (!busy) { wins.forEach(place); drift(); } });
-  addEventListener('pageshow', function (e) {
-    if (!e.persisted) return;
-    var b = cameFrom();
-    if (b) zoomOut(b.w, b.y); else reset();
-  });
-  if (root.classList.contains('returning')) {
-    var back = cameFrom(), loaded = new Promise(function (ok) { addEventListener('load', function () { setTimeout(ok, 0); }); });
-    if (!back) root.classList.remove('returning');
-    else {
-      back.w.f.src = back.w.a.href;
-      Promise.race([Promise.all([back.w.ready, loaded]), later(2000)]).then(function () {
-        if (back.at) scrollTo({ top: scrollY + back.w.a.getBoundingClientRect().top - back.at, behavior: 'instant' });
-        var g = back.w.view.getBoundingClientRect();
-        if ((location.hash && !back.at) || g.bottom < 0 || g.top > innerHeight) back.w.a.scrollIntoView({ block: 'center', behavior: 'instant' });
-        zoomOut(back.w, back.y);
-      });
-    }
-  }
-  addEventListener('pagereveal', function (e) { if (e.viewTransition) e.viewTransition.ready.catch(function () {}); if (e.viewTransition && root.classList.contains('returning')) e.viewTransition.skipTransition(); });
-  /* the zoom already shows the next page, so no second transition */
-  addEventListener('pageswap', function (e) { if (busy && e.viewTransition) e.viewTransition.skipTransition(); });
-
   /* 7b. Rotating scramble phrase: "I handle your ___" */
   var hw = $('#hw');
   var hWords = ['customers', 'inbox', 'calendar', 'travel', 'escalations', 'content', 'week'];
@@ -1495,6 +1696,12 @@ try {
 
   var face = $('#logo-face');
   if (face && !reduced) {
+    face.parentNode.addEventListener('click', function () {
+      face.classList.remove('giggle');
+      void face.getBoundingClientRect();
+      face.classList.add('giggle');
+    });
+    face.addEventListener('animationend', function () { face.classList.remove('giggle'); });
     var pupils = [].slice.call(face.querySelectorAll('.l-pupil'));
     addEventListener('pointermove', function (e) {
       var fr = face.getBoundingClientRect();
@@ -1507,6 +1714,35 @@ try {
       face.classList.add('blink');
       setTimeout(function () { face.classList.remove('blink'); }, 150);
     }, 3400);
+  }
+
+  /* Numbers: count up with a pop, again every 7 s while on screen */
+  if (!reduced && 'IntersectionObserver' in window) {
+    var numCards = [].slice.call(document.querySelectorAll('.num')).map(function (card) {
+      var el = card.querySelector('.count');
+      return { card: card, el: el, to: +el.textContent };
+    }), numTimer = 0;
+    var waveStats = function () {
+      numCards.forEach(function (n, idx) {
+        setTimeout(function () {
+          n.card.classList.remove('wave');
+          void n.card.offsetWidth;
+          n.card.classList.add('wave');
+          var t0 = performance.now();
+          (function f(now) {
+            var q = Math.max(0, Math.min(1, (now - t0) / 850));
+            n.el.textContent = Math.round(n.to * (1 - Math.pow(1 - q, 3)));
+            if (q < 1) requestAnimationFrame(f);
+          })(t0);
+        }, idx * 120);
+      });
+    };
+    new IntersectionObserver(function (es) {
+      clearInterval(numTimer);
+      if (!es[es.length - 1].isIntersecting) return;
+      waveStats();
+      numTimer = setInterval(waveStats, 7000);
+    }, { threshold: .25 }).observe($('.numbers'));
   }
 
   /* Moment 2: the receipt prints when it comes into view */
@@ -1666,7 +1902,7 @@ try {
   [].forEach.call(document.querySelectorAll('.copy'), function (b) {
     b.addEventListener('click', function () {
       var v = b.dataset.copy;
-      var done = function () { b.classList.add('on'); live.textContent = 'Copied'; setTimeout(function () { b.classList.remove('on'); live.textContent = ''; }, 1400); };
+      var done = function () { b.classList.add('on'); popHearts(b, 1); live.textContent = 'Copied'; setTimeout(function () { b.classList.remove('on'); live.textContent = ''; }, 1400); };
       if (navigator.clipboard && isSecureContext) navigator.clipboard.writeText(v).then(done, function () { fallback(v); done(); });
       else { fallback(v); done(); }
     });
